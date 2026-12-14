@@ -262,11 +262,12 @@ body {
 
 .lang-switch {
   display: inline-flex;
-  padding: 0.2rem;
-  border-radius: 0.65rem;
+  padding: 0.15rem;
+  border-radius: 0.5rem;
   background: var(--surface-muted);
   border: 1px solid var(--border);
-  gap: 0.2rem;
+  gap: 0.15rem;
+  flex-shrink: 0;
 }
 
 .lang-btn {
@@ -275,11 +276,12 @@ body {
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  min-block-size: 44px;
-  padding: 0.4rem 0.9rem;
-  border-radius: 0.48rem;
+  min-block-size: 34px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.38rem;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -1107,22 +1109,34 @@ details.proof-drawer code {
   }
 
   .topbar-inner {
-    padding-block: 0.45rem;
-    gap: 0.4rem 0.55rem;
+    flex-wrap: nowrap;
+    padding-block: 0.4rem;
+    gap: 0.45rem;
   }
 
   .brand {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .brand-tag {
     display: none;
   }
 
+  .lang-switch {
+    padding: 0.12rem;
+    border-radius: 0.45rem;
+    gap: 0.12rem;
+  }
+
   .lang-btn {
-    min-block-size: 38px;
-    padding: 0.3rem 0.65rem;
-    font-size: 0.82rem;
+    min-block-size: 30px;
+    padding: 0.18rem 0.48rem;
+    font-size: 0.74rem;
+    border-radius: 0.34rem;
   }
 
   .site-tab {
