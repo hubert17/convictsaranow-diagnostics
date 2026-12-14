@@ -22,7 +22,7 @@
       m1Name: 'Petitions prepared ("sent" label)',
       m2Name: '"Of the 32 Million" (tapped "Yes, I am")',
       m3Name: "Daily engagements (visits, emails, texts, shares)",
-      m4Name: "Map placed counts (83 PH = 240,355 | 59 Intl = 77,304)",
+      m4Name: "Map placed counts (82 prov. + NCR = 240,355 | 59 Intl = 77,304)",
       snapshotNote:
         "Captured Dec 14, 2026 at 10:52 PM Philippine Time (14:52 UTC) directly from /api/rpc/public_totals and public_place_totals_v2.",
 
@@ -167,7 +167,7 @@
       m1Name: 'Petitions prepared (may label na "sent")',
       m2Name: '"Of the 32 Million" (pumindot ng "Yes, I am")',
       m3Name: "Daily engagements (visits, emails, texts, shares)",
-      m4Name: "Map placed counts (83 PH = 240,355 | 59 Intl = 77,304)",
+      m4Name: "Map placed counts (82 prov. + NCR = 240,355 | 59 Intl = 77,304)",
       snapshotNote:
         "Kinuha noong Dec 14, 2026, 10:52 PM PH Time (14:52 UTC) direkta mula sa /api/rpc/public_totals at public_place_totals_v2.",
 

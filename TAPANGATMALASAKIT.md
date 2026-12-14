@@ -22,7 +22,7 @@ A passive read-only inspection of its public HTML, JavaScript, DNS/RDAP records,
 | **`petitions_prepared`** (labeled `"petitions sent to the Senate"`) | **`311,389`** (zero hardcoded JS offsets; counts `mailto:` opens) |
 | **`confirmed`** (labeled `"of the 32 Million"`) | **`596,715`** (phones tapping `"Yes, I am"`, Dec 11–14) |
 | **`engagements`** | **`1,242,532`** (daily per-phone visits/emails/texts/shares/comments) |
-| **Map Totals (`public_place_totals_v2`)** | **`317,659`** placed across `142` rows (`83` PH = `240,355`, `59` Intl = `77,304`; `60.98%` GPS-pinned) |
+| **Map Totals (`public_place_totals_v2`)** | **`317,659`** placed across `142` rows (`83` PH [`82` prov. + NCR] = `240,355`, `59` Intl = `77,304`; `60.98%` GPS-pinned) |
 | **Default PII Collection (`optin: false`)** | **Zero PII stored by default**; optional Bcc `"Count me in"` is unchecked by default |
 
 1. **Zero hardcoded offsets and an honest `"How we count"` disclosure—yet `"sent"` cannot be verified.** All public counters come directly from `/api/rpc/public_totals` and `/api/rpc/public_place_totals_v2` with zero hardcoded starting baselines. Its built-in `#s-how` disclosure explicitly explains in English, Tagalog, and Bisaya that `petitions_prepared` is counted when the `mailto:` petition opens in a visitor's email app (*"We cannot see the Send button"*), and that Dec 11–12 counted returning phones again each day. However:
@@ -102,7 +102,7 @@ flowchart LR
 #### 1.2 Live Public RPC Reconciliation (`2026-12-14T14:52:29Z`)
 
 - **`POST /api/rpc/public_totals`:** Returned `confirmed: 596715`, `countries: 57`, `provinces: 83`, `engagements: 1242532`, `petitions_prepared: 311389`.
-- **`POST /api/rpc/public_place_totals_v2`:** Returned `142` geographic rows (`83` Philippine provinces totaling `240,355` and `59` international countries/territories totaling `77,304` = **`317,659`** placed total, of which **`193,721`** or **`60.98%`** were locally GPS-pinned). Note that `317,659` exceeds `311,389` `petitions_prepared` by `6,270` (`2.0%`), which is consistent with `count()` calling `record_place_v2` for `email`, `text`, **or** `comment` actions.
+- **`POST /api/rpc/public_place_totals_v2`:** Returned `142` geographic rows (`83` Philippine entries [`82` provinces + `Metro Manila`/NCR] totaling `240,355` and `59` international countries/territories totaling `77,304` = **`317,659`** placed total, of which **`193,721`** or **`60.98%`** were locally GPS-pinned). Note that `317,659` exceeds `311,389` `petitions_prepared` by `6,270` (`2.0%`), which is consistent with `count()` calling `record_place_v2` for `email`, `text`, **or** `comment` actions.
 - **Label vs. measurement:** `showTotals()` renders `totals.petitions_prepared` into `#petN` under the label **`"petitions sent to the Senate"`**, while `HOW_TXT` candidly states: *"Counted when the petition opens in a person's own email app, ready to send... We cannot see the Send button."*
 - **Telemetry Turnstile gap:** `/api/confirm` validates a Turnstile token at the Cloudflare Worker, whereas `flushCounts()` posts `record_actions` directly to Supabase with only the public `publishableKey` and a client-generated `deviceId()` (rotated daily in `localStorage` under `tamp.dev`).
 
@@ -118,7 +118,7 @@ Comparing an earlier independent snapshot published by **Art Samaniego Jr.** on 
 | **Location API total (`n`)** | `309,189` | `317,659` | **`+8,470`** (`+2.74%`) |
 | **Device-located (`n_located`)** | `188,747` (`61.05%`) | `193,721` (`60.98%`) | **`+4,974`** (`+2.64%`) |
 | **Location minus Prepared gap** | `+6,167` | `+6,270` | `+103` |
-| **Countries / Provinces** | `57` / `83` | `57` / `83` | Unchanged |
+| **Countries / PH Entries** | `57` / `83` (`82` prov. + NCR) | `57` / `83` (`82` prov. + NCR) | Unchanged |
 
 Over the ~3.5-hour window, every metric grew proportionally within a tight `+2.64%` to `+3.01%` band, and his observation that location totals exceed `petitions_prepared` (`+6,167` → `+6,270`) because location can also be logged by `email`, `text`, or `comment` actions is directly confirmed by `count()` in client code (`if ((kind === 'email' || kind === 'text' || kind === 'comment') && S.country && !S.placeSent)`).
 

@@ -16,18 +16,19 @@
       cardStepsLabel: "Email / Voter Verification Steps",
       cardStepsCaption: "Counted immediately on submit; no Privacy/Terms pages",
       analogyBanner:
-        "It claims 60% of Cavite voters and 42% of Batanes's entire population (including children) — with zero inbox confirmation.",
-      scaleTitle: "Claimed signatures vs. official COMELEC May 2025 registered voters",
+        "Its claimed counts equal 60.2% of Cavite's registered voters and 42.3% of Batanes's entire population (including children) — with zero inbox confirmation.",
+      scaleTitle:
+        "Claimed counts equivalent to % of official COMELEC May 2025 registered voters",
       scalePhName: "Total Philippines",
       snapshotNote:
         "Numbers captured Dec 14, 2026 at 10:18 PM Philippine Time (14:18 UTC) via a normal browser session behind Cloudflare. Benchmarks: COMELEC May 2025 voters & PSA 2024 Census.",
 
       findingsHeading: "4 Things Every Visitor Should Know",
 
-      f1Kicker: "Finding 1 · No Real Verification",
-      f1Title: '"Verified" and "vetted" — yet the code counts instantly with no inbox check',
+      f1Kicker: "Finding 1 · No Email or Voter-ID Check",
+      f1Title: '"Verified" and "vetted" — yet client code counts instantly with no inbox check',
       f1Body:
-        'The page calls the counter "Total Verified Signatures" and claims: "Our system captures your IP Address, digital fingerprint as part of the signature validation process. All signatures are vetted and performed by an actual human being." Yet inspecting the page\'s own JavaScript shows it only checks email formatting, immediately increments on submit, and sends no digital fingerprint field.',
+        'The page calls the counter "Total Verified Signatures" and claims: "Our system captures your IP Address, digital fingerprint as part of the signature validation process. All signatures are vetted and performed by an actual human being." Yet its visible protections (Turnstile, honeypot, 3-second timer) only filter bots—the browser code checks email format only, counts immediately on submit, and sends no digital fingerprint field.',
       f1QuoteClaimLang: "What the Page Tells Visitors",
       f1QuoteClaimText: '"Total Verified Signatures … All signatures are vetted"',
       f1QuoteClaimGloss: "Claims IP + digital fingerprint validation.",
@@ -38,12 +39,12 @@
       f1Proof1:
         "In notifySignEndpoint(), the browser sends only {email, province, turnstileToken, clientTimestamp} to POST /api/sign.php — there is no client-side digital fingerprint payload, no full name, no voter ID, and no Overseas/OFW option.",
       f1Proof2:
-        "Duplicate prevention in the browser is only a localStorage flag and a 365-day cookie (sara_impeachment_signed). (We cannot inspect the private PHP server to see if it checks IPs or duplicate emails on the backend.)",
+        "Duplicate prevention in the browser is only a localStorage flag and a 365-day cookie (sara_impeachment_signed). (Note: the server still receives your IP/headers automatically, and we cannot inspect the private PHP server to see if it checks IPs or duplicate emails on the backend.)",
 
       f2Kicker: "Finding 2 · The Numbers & Scale",
       f2Title: "A live API exists — and its numbers equal 52% to 60% of entire voter rolls",
       f2Body:
-        "Unlike convictsaranow.com, this site does not hardcode numbers in browser code—it pulls all 83 provincial figures from /api/counter.php, which add up cleanly to 18,063,530 (over 36 times its 500,000 goal). However, that API gives zero public records or proof, and the totals imply over half of all registered voters in Metro Manila, Batanes, and Cavite signed.",
+        "Unlike convictsaranow.com, this site does not hardcode numbers in browser code—it pulls all 83 geographic figures (82 provinces + Metro Manila/NCR) from /api/counter.php, which add up cleanly to 18,063,530 (over 36 times its 500,000 goal). However, that API gives zero verifiable records, and those totals are equivalent to over half of all registered voters in Metro Manila, Batanes, and Cavite (without proving those voters signed).",
       f2TableCaption:
         "Claimed counts (/api/counter.php) vs. COMELEC May 2025 Voters & PSA 2024 Census",
       f2ColArea: "Area",
@@ -54,16 +55,16 @@
       f2TotalLabel: "Total Philippines",
       f2Summary: "See the proof: API math, goal mismatch & May 2026 domain registration",
       f2Proof1:
-        "At 10:18 PM PHT (26 minutes after a 9:52 PM screenshot showing 18,063,274), /api/counter.php returned 18,063,530 (+256). Every one of the 83 province entries is non-zero (minimum: Batanes at 8,002; maximum: Metro Manila at 3,930,103), and const GOAL = 500000 is exceeded by 36.13x.",
+        "At 10:18 PM PHT (26 minutes after a 9:52 PM screenshot showing 18,063,274), /api/counter.php returned 18,063,530 (+256). Every one of the 83 entries (82 provinces + NCR) is non-zero (minimum: Batanes at 8,002; maximum: Metro Manila at 3,930,103), and const GOAL = 500000 is exceeded by 36.13x.",
       f2Proof2:
         "Public WHOIS/RDAP records confirm impeachsaraduterte.com was registered May 10, 2026 via GoDaddy with owner identity masked by Domains By Proxy, LLC. In a Dec 14 post, Art Samaniego Jr. also noted an early 7.8M 4-day claim and traffic-rank gap vs. Inquirer.net; our audit relies strictly on primary technical evidence.",
 
       f3Kicker: "Finding 3 · Your Personal Data",
-      f3Title: 'No Privacy Policy page, no Terms page, and a fake "I Agree" button',
+      f3Title: 'No Privacy Policy page, no Terms page, and a dismiss-only "I Agree" button',
       f3Body:
-        "Under Philippine law (Data Privacy Act / RA 10173), political views are sensitive personal information. Before typing your email and province, note three governance gaps directly visible on the page:",
+        "Under Philippine law (Data Privacy Act / RA 10173), political views are sensitive personal information requiring clear disclosure and accountability. Before typing your email and province, note three transparency and potential compliance concerns visible on the page:",
       f3Bullet1:
-        "Zero legal or organizer pages: There is no Privacy Policy page, no Terms of Service page, no About page, no named organization, and no Data Protection Officer.",
+        "No standalone legal or organizer pages: While RA 10173 does not strictly mandate a URL named /privacy, there is no Privacy Policy page, Terms page, About page, named organization, or publicly displayed Data Protection Officer.",
       f3Bullet2:
         'The "I Agree" button only hides the banner: Clicking "I Agree" runs style.display=\'none\' — it records no consent timestamp, sends no consent flag to /api/sign.php, and does not block signing if ignored.',
       f3Bullet3:
@@ -72,30 +73,30 @@
       f3Proof1:
         'The bottom banner (#privacyNotice) calls the campaign a "poll" and "your vote," and its button simply hides the div. Meanwhile, lockFormIfSigned() prints juanlunacebu@gmail.com in plain text inside the inline script.',
       f3Proof2:
-        "Whether this satisfies RA 10173 consent and transparency rules is for the National Privacy Commission (NPC) to determine, not this technical check.",
+        "These are transparency and potential compliance issues—not proven legal violations or proof of malicious intent. Only the National Privacy Commission (NPC) can rule on RA 10173 compliance.",
 
       f4Kicker: "Finding 4 · Balanced Security Note",
       f4Title: "Is the website malware or a phishing trap?",
       f4Body:
         "No malware, password-stealing code, or third-party advertising trackers were observed during our read-only inspection (though this is not a server-side security audit). It uses Cloudflare bot protection, Turnstile, and safe DOM rendering.",
       f4Body2:
-        "However, its PHP origin responses omit Content-Security-Policy (CSP) and Strict-Transport-Security (HSTS) headers, and its email DNS settings use monitor-only DMARC (p=none) with unsigned DNSSEC.",
+        "However, observed HTTP responses behind Cloudflare omit Content-Security-Policy (CSP) and Strict-Transport-Security (HSTS) headers, and its email DNS settings use monitor-only DMARC (p=none) with unsigned DNSSEC.",
       f4Summary: "See the proof: server stack & security headers observed",
       f4Proof1:
         "Runs PHP 8.3.37 on LiteSpeed behind Cloudflare (ns: dora/tim.ns.cloudflare.com) with Let's Encrypt TLS, X-Frame-Options: SAMEORIGIN, nosniff, and textContent DOM rendering for province cards.",
       f4Proof2:
-        "Origin responses for / and /api/counter.php lacked CSP and HSTS headers at capture time, and non-browser HTTP GET requests receive Cloudflare HTTP 403 (cf-mitigated: challenge).",
+        "Observed responses behind Cloudflare for / and /api/counter.php lacked CSP and HSTS headers at capture time, and non-browser HTTP GET requests receive Cloudflare HTTP 403 (cf-mitigated: challenge).",
 
       scopeHeading: "What This Check Proves vs. What It Doesn't Claim",
       scopeProvesTitle: "What Is Proven",
       scopeProves1:
-        "Signing counts immediately via POST /api/sign.php with zero email-inbox confirmation, voter checks, or digital fingerprint payload in client code.",
+        "Signing counts immediately via POST /api/sign.php with zero email-inbox confirmation, voter checks, or digital fingerprint payload in client code (Turnstile/honeypot only filter bots).",
       scopeProves2:
-        "/api/counter.php reports 18,063,530 (36.1× its 500K goal) across 83 provinces—implying 26.4% of PH voters and 52%–60% in Metro Manila, Batanes, and Cavite—with zero public supporting records.",
+        "/api/counter.php reports 18,063,530 (36.1× its 500K goal) across 82 provinces + NCR—equivalent to 26.4% of PH voters and 52%–60% in Metro Manila, Batanes, and Cavite—with zero public supporting records.",
       scopeProves3:
         'There are no standalone Privacy, Terms, or About pages; the "I Agree" button only hides a banner, and contact goes to juanlunacebu@gmail.com.',
       scopeProves4:
-        "No malware or ad trackers were observed in the captured page, though origin responses omit CSP and HSTS headers.",
+        "No malware or ad trackers were observed in the captured page, though observed HTTP responses behind Cloudflare omit CSP and HSTS headers.",
       scopeBoundsTitle: "What It Does Not Claim",
       scopeBounds1:
         "It does not prove how the PHP backend generated or stores the 18.06M count, nor prove operator intent—only that the figure remains unverified.",
@@ -130,7 +131,7 @@
       step1Link: "Open impeachsaraduterte.com",
       step2Title: "View the public counter JSON in the same browser",
       step2Desc:
-        "After loading the site, open /api/counter.php in the same browser. You will see the total and all 83 provincial numbers (every province already in the thousands to millions).",
+        "After loading the site, open /api/counter.php in the same browser. You will see the total and all 83 geographic numbers (82 provinces + NCR, each already in the thousands to millions).",
       step2Link: "Open /api/counter.php",
       step3Title: "Check the domain registration date",
       step3Desc:
@@ -166,18 +167,18 @@
       cardStepsLabel: "Email / Voter Verification Steps",
       cardStepsCaption: "Binibilang agad pagka-submit; walang Privacy/Terms page",
       analogyBanner:
-        "Parang 60% ng voters sa Cavite at 42% ng buong populasyon ng Batanes (pati mga bata) ay nag-sign — nang walang email confirmation.",
-      scaleTitle: "Claimed signatures vs. official COMELEC May 2025 registered voters",
+        "Katumbas ng 60.2% ng registered voters sa Cavite at 42.3% ng buong populasyon ng Batanes (pati mga bata) ang claimed counts nila — nang walang email confirmation.",
+      scaleTitle: "Claimed counts katumbas ng % ng COMELEC May 2025 registered voters",
       scalePhName: "Buong Pilipinas",
       snapshotNote:
         "Kinuha ang numbers noong Dec 14, 2026, 10:18 PM PH Time (14:18 UTC) gamit ang normal browser session sa likod ng Cloudflare. Basehan: COMELEC May 2025 voters at PSA 2024 Census.",
 
       findingsHeading: "4 Bagay na Dapat Mong Malaman",
 
-      f1Kicker: "Finding 1 · Walang Totoong Verification",
+      f1Kicker: "Finding 1 · Walang Email o Voter-ID Check",
       f1Title: '"Verified" at "vetted" daw — pero binibilang agad nang walang inbox check',
       f1Body:
-        'Nakalagay sa banner na "Total Verified Signatures" at sa baba ng form: "Our system captures your IP Address, digital fingerprint as part of the signature validation process. All signatures are vetted and performed by an actual human being." Pero sa mismong JavaScript ng page, email format lang ang chine-check, binibilang agad pagka-submit, at walang digital fingerprint na ipinapadala.',
+        'Nakalagay sa banner na "Total Verified Signatures" at sa baba ng form: "Our system captures your IP Address, digital fingerprint as part of the signature validation process. All signatures are vetted and performed by an actual human being." Pero panlaban lang sa bots ang Turnstile, honeypot, at 3-second timer—email format lang ang chine-check sa browser, binibilang agad pagka-submit, at walang digital fingerprint na ipinapadala.',
       f1QuoteClaimLang: "Sinasabi ng Page sa Visitors",
       f1QuoteClaimText: '"Total Verified Signatures … All signatures are vetted"',
       f1QuoteClaimGloss: "May IP + digital fingerprint validation daw.",
@@ -188,12 +189,12 @@
       f1Proof1:
         "Sa notifySignEndpoint(), {email, province, turnstileToken, clientTimestamp} lang ang ipinapadala ng browser sa POST /api/sign.php — walang client-side digital fingerprint payload, walang buong pangalan, walang voter ID, at walang Overseas/OFW option.",
       f1Proof2:
-        "Browser-only lang ang duplicate lock sa frontend: localStorage flag at 365-day cookie (sara_impeachment_signed). (Hindi natin nakikita ang private PHP server kung may IP o duplicate email check sa backend.)",
+        "Browser-only lang ang duplicate lock sa frontend: localStorage flag at 365-day cookie (sara_impeachment_signed). (Note: nakikita pa rin ng server ang IP/headers mo automatic, at hindi natin masilip ang private PHP server kung may IP o duplicate email check sa backend.)",
 
       f2Kicker: "Finding 2 · Ang Numbers at Scale",
-      f2Title: "May live API sila — at 52% hanggang 60% ng buong voter roll ang bilang sa ilang lugar",
+      f2Title: "May live API sila — at katumbas ng 52% hanggang 60% ng buong voter roll ang bilang",
       f2Body:
-        "Hindi gaya ng convictsaranow.com, walang hardcoded offsets sa browser code nito—kinukuha lahat ng 83 province counts sa /api/counter.php, na eksaktong 18,063,530 ang total (lampas 36× sa 500,000 goal). Pero walang public records o verification logs sa API, at umaabot sa mahigit kalahati ng lahat ng registered voters sa Metro Manila, Batanes, at Cavite ang naka-claim.",
+        "Hindi gaya ng convictsaranow.com, walang hardcoded offsets sa browser code nito—kinukuha lahat ng 83 entries (82 provinces + Metro Manila/NCR) sa /api/counter.php, na eksaktong 18,063,530 ang total (lampas 36× sa 500,000 goal). Pero walang public records o verification logs sa API, at katumbas ng mahigit kalahati ng registered voters sa Metro Manila, Batanes, at Cavite ang bilang (nang hindi napapatunayang voters nga ang nag-sign).",
       f2TableCaption:
         "Claimed counts (/api/counter.php) vs. COMELEC May 2025 Voters & PSA 2024 Census",
       f2ColArea: "Lugar",
@@ -204,16 +205,16 @@
       f2TotalLabel: "Buong Pilipinas",
       f2Summary: "Tingnan ang proof: API math, goal mismatch & May 2026 domain registration",
       f2Proof1:
-        "Noong 10:18 PM PHT (26 minutes pagkatapos ng 9:52 PM screenshot na may 18,063,274), nagbalik ang /api/counter.php ng 18,063,530 (+256). Lahat ng 83 provinces ay may bilang na (pinakamababa: Batanes na 8,002; pinakamataas: Metro Manila na 3,930,103), at 36.13x lampas sa const GOAL = 500000.",
+        "Noong 10:18 PM PHT (26 minutes pagkatapos ng 9:52 PM screenshot na may 18,063,274), nagbalik ang /api/counter.php ng 18,063,530 (+256). Lahat ng 83 entries (82 provinces + NCR) ay may bilang na (pinakamababa: Batanes na 8,002; pinakamataas: Metro Manila na 3,930,103), at 36.13x lampas sa const GOAL = 500000.",
       f2Proof2:
         "Kinukumpirma ng WHOIS/RDAP na na-register ang impeachsaraduterte.com noong May 10, 2026 sa GoDaddy at naka-hide ang owner sa Domains By Proxy, LLC. Nabanggit din ni Art Samaniego Jr. sa Dec 14 post niya ang 7.8M 4-day claim at traffic-rank gap vs. Inquirer.net; nakabase lang ang audit namin sa primary technical evidence.",
 
       f3Kicker: "Finding 3 · Personal Data Mo",
       f3Title: 'Walang Privacy Policy page, walang Terms page, at display-only ang "I Agree"',
       f3Body:
-        "Sa ilalim ng Data Privacy Act (RA 10173), sensitive personal information ang political views. Bago ka mag-type ng email at province, tingnan muna ang tatlong bagay na ito sa mismong page:",
+        "Sa ilalim ng Data Privacy Act (RA 10173), sensitive personal information ang political views na nangangailangan ng malinaw na disclosure at accountability. Bago mag-type ng email at province, pansinin ang tatlong transparency at potential compliance concerns na ito:",
       f3Bullet1:
-        "Walang legal o organizer pages: Walang Privacy Policy page, walang Terms of Service, walang About page, walang pangalan ng organization, at walang Data Protection Officer.",
+        "Walang standalone legal o organizer pages: Kahit hindi naman mandatory sa batas ang exact URL na /privacy, walang Privacy Policy page, Terms page, About page, pangalan ng organization, o public Data Protection Officer.",
       f3Bullet2:
         'Nagha-hide lang ng banner ang "I Agree": Pag pinindot mo ang "I Agree", style.display=\'none\' lang ang ginagawa nito — walang nire-record na consent at walang ipinapadalang consent flag sa /api/sign.php.',
       f3Bullet3:
@@ -222,30 +223,30 @@
       f3Proof1:
         'Tinatawag ng bottom banner (#privacyNotice) ang campaign na "poll" at "your vote," at hinahide lang ng button nito ang div. Samantala, naka-plain text ang juanlunacebu@gmail.com sa lockFormIfSigned() sa inline script.',
       f3Proof2:
-        "Ang National Privacy Commission (NPC) ang may authority mag-decide kung pasok o hindi ito sa RA 10173—hindi ang technical check na ito.",
+        "Mga transparency at potential compliance issues ito—hindi awtomatikong patunay ng illegal activity o malware. Ang National Privacy Commission (NPC) lang ang may authority mag-decide sa ilalim ng RA 10173.",
 
       f4Kicker: "Finding 4 · Patas na Security Note",
       f4Title: "Malware o phishing trap ba ang website?",
       f4Body:
         "Walang nakitang malware, password-stealing script, o third-party ad trackers sa aming read-only check (pero hindi ito full server-side security audit). Gumagamit ito ng Cloudflare bot protection, Turnstile, at safe DOM rendering.",
       f4Body2:
-        "Gayunpaman, kulang ng Content-Security-Policy (CSP) at Strict-Transport-Security (HSTS) headers ang PHP origin responses nito, at naka-monitor-only DMARC (p=none) at unsigned DNSSEC ang domain.",
+        "Gayunpaman, kulang ng Content-Security-Policy (CSP) at Strict-Transport-Security (HSTS) headers ang observed HTTP responses sa likod ng Cloudflare, at naka-monitor-only DMARC (p=none) at unsigned DNSSEC ang domain.",
       f4Summary: "Tingnan ang proof: server stack & security headers na nakita",
       f4Proof1:
         "Gumagamit ng PHP 8.3.37 sa LiteSpeed sa likod ng Cloudflare (ns: dora/tim.ns.cloudflare.com) na may Let's Encrypt TLS, X-Frame-Options: SAMEORIGIN, nosniff, at textContent DOM rendering.",
       f4Proof2:
-        "Walang CSP at HSTS headers sa origin responses para sa / at /api/counter.php noong na-capture, at HTTP 403 Cloudflare challenge ang nakukuha ng non-browser requests.",
+        "Walang CSP at HSTS headers sa observed responses sa likod ng Cloudflare para sa / at /api/counter.php noong na-capture, at HTTP 403 Cloudflare challenge ang nakukuha ng non-browser requests.",
 
       scopeHeading: "Ano ang Napatunayan vs. Hindi Sinasabi ng Check na Ito",
       scopeProvesTitle: "Ano ang Napatunayan",
       scopeProves1:
-        "Binibilang agad ang submission sa POST /api/sign.php nang walang email-inbox confirmation, voter check, o digital fingerprint payload sa client code.",
+        "Binibilang agad ang submission sa POST /api/sign.php nang walang email-inbox confirmation, voter check, o digital fingerprint payload sa client code (pang-bot filter lang ang Turnstile at honeypot).",
       scopeProves2:
-        "Nagre-report ang /api/counter.php ng 18,063,530 (36.1× ng 500K goal) sa 83 provinces—katumbas ng 26.4% ng PH voters at 52%–60% sa Metro Manila, Batanes, at Cavite—nang walang public proof.",
+        "Nagre-report ang /api/counter.php ng 18,063,530 (36.1× ng 500K goal) sa 82 provinces + NCR—katumbas ng 26.4% ng PH voters at 52%–60% sa Metro Manila, Batanes, at Cavite—nang walang public proof.",
       scopeProves3:
         'Walang standalone Privacy, Terms, o About pages; nagha-hide lang ng banner ang "I Agree" button, at juanlunacebu@gmail.com ang contact.',
       scopeProves4:
-        "Walang nakitang malware o ad trackers sa na-capture na page, bagaman kulang ng CSP at HSTS headers ang origin responses.",
+        "Walang nakitang malware o ad trackers sa na-capture na page, bagaman kulang ng CSP at HSTS headers ang observed HTTP responses sa likod ng Cloudflare.",
       scopeBoundsTitle: "Ano ang Hindi Sinasabi Nito",
       scopeBounds1:
         "Hindi nito pinapatunayan kung paano ginawa o sino ang naglagay ng 18.06M sa PHP backend—ang malinaw lang, nananatiling unverified ang bilang.",
@@ -280,7 +281,7 @@
       step1Link: "Buksan ang impeachsaraduterte.com",
       step2Title: "Tingnan ang public counter JSON sa parehong browser",
       step2Desc:
-        "Pagkabukas ng site, i-load ang /api/counter.php sa parehong browser. Makikita mo ang total at lahat ng 83 province counts.",
+        "Pagkabukas ng site, i-load ang /api/counter.php sa parehong browser. Makikita mo ang total at lahat ng 83 geographic counts (82 provinces + NCR).",
       step2Link: "Buksan ang /api/counter.php",
       step3Title: "Tingnan kung kailan ni-register ang domain",
       step3Desc:

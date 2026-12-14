@@ -24,10 +24,10 @@ A read-only inspection of the website's own HTML, JavaScript, `/api/counter.php`
 | **Client-Side `"digital fingerprint"` Payload Sent to API** | **None** (`{email, province, turnstileToken, clientTimestamp}`) |
 | **Standalone Privacy Policy / Terms / About Pages** | **None** (single-page PHP app; Gmail contact `juanlunacebu@gmail.com`) |
 
-1. **No email verification, voter check, or digital fingerprint payload in client code.** Signing asks only for an email address (checked with a basic format regex), a province from 83 options (with no Overseas/OFW option), and a Cloudflare Turnstile token. `POST /api/sign.php` immediately returns updated counts and tells the visitor *"Your signature has been counted"* — with zero email-inbox confirmation link, OTP, or voter ID check, and zero client-side `"digital fingerprint"` field transmitted in the JSON payload.
-2. **A public counter API (`/api/counter.php`) does exist behind Cloudflare's browser gate, and its numbers raise extraordinary scale questions.** Unlike `convictsaranow.com`, `impeachsaraduterte.com` has **no hardcoded client-side offsets**, and all 83 provincial counts sum to **`18,063,530`** with zero arithmetic gap. However, `/api/counter.php` exposes only opaque server-side aggregate totals with no underlying verifiable records—and those totals correspond to **`26.40%`** of all COMELEC May 2025 registered voters nationwide, **`60.15%`** of all registered voters in Cavite (`1,472,107`), **`58.60%`** in Batanes (`8,002` — **`42.26%`** of Batanes's total population including children), and **`51.96%`** in Metro Manila (`3,930,103`).
-3. **Weak privacy governance under Philippine RA 10173.** There is no Privacy Policy page, no Terms of Service page, no About page, no named organization, and no named Data Protection Officer—only a generic Gmail address (`juanlunacebu@gmail.com`, obfuscated in HTML via Cloudflare Email Protection yet exposed in plaintext inside `lockFormIfSigned()`). Clicking `"I Agree"` on the bottom `#privacyNotice` banner only hides the banner (`style.display='none'`) without recording or transmitting consent.
-4. **No malware or third-party ad trackers were observed** in the captured page (though this passive review is not a server-side security audit). The site runs PHP `8.3.37` on LiteSpeed behind Cloudflare with Turnstile protection and XSS-safe DOM rendering for province counts, though origin responses omit `Content-Security-Policy` (CSP) and `Strict-Transport-Security` (HSTS) headers, and DNS has `p=none` DMARC and unsigned DNSSEC.
+1. **No email-inbox verification, voter check, or digital fingerprint payload in the public client workflow.** Signing asks only for an email address (checked with a basic format regex), a geographic entry from 83 options (`82` provinces plus `Metro Manila`/NCR, with no Overseas/OFW option), and a Cloudflare Turnstile token (paired with a honeypot field and a 3-second timer). Those visible controls are **anti-bot and basic abuse-prevention mechanisms**, not email ownership or voter-identity verification. `POST /api/sign.php` immediately returns updated counts and tells the visitor *"Your signature has been counted"* — with zero email-inbox confirmation link, OTP, or voter ID check, and zero client-side `"digital fingerprint"` field transmitted in the JSON payload (though the private PHP backend still receives the visitor's HTTP IP/headers and cannot be inspected).
+2. **A public counter API (`/api/counter.php`) does exist behind Cloudflare's browser gate, and its claimed figures are equivalent to unusually high shares of official voter rolls.** Unlike `convictsaranow.com`, `impeachsaraduterte.com` has **no hardcoded client-side offsets**, and all 83 geographic entries (`82` provinces + `Metro Manila`) sum to **`18,063,530`** with zero arithmetic gap. However, `/api/counter.php` exposes only opaque server-side aggregate totals with no underlying verifiable records—and those claimed submission totals are equivalent to **`26.40%`** of all COMELEC May 2025 registered voters nationwide, **`60.15%`** of Cavite's registered voters (`1,472,107`), **`58.60%`** of Batanes's registered voters (`8,002` — equal to **`42.26%`** of Batanes's total population including children), and **`51.96%`** of Metro Manila's registered voters (`3,930,103`).
+3. **Transparency and potential privacy compliance concerns under Philippine RA 10173.** While RA 10173 does not mandate a specific URL named `/privacy`, it requires informed prior disclosure, valid consent for Sensitive Personal Information (Section 13), and accountability. Here, the single-page site has no standalone Privacy Policy, Terms of Service, or About page, lists no organization or public Data Protection Officer name (relying on a generic Gmail address `juanlunacebu@gmail.com`, obfuscated in HTML via Cloudflare Email Protection yet exposed in plaintext inside `lockFormIfSigned()`), and its `"I Agree"` button on `#privacyNotice` only dismisses the banner (`style.display='none'`) without recording or transmitting consent. These are transparency and potential compliance issues for the National Privacy Commission (NPC) to assess—not independently proven legal violations.
+4. **No malware or third-party ad trackers were observed** in the captured page (though this passive review is not a server-side security audit). The site runs PHP `8.3.37` on LiteSpeed behind Cloudflare with Turnstile protection and XSS-safe DOM rendering for province counts, though observed HTTP responses behind Cloudflare omit `Content-Security-Policy` (CSP) and `Strict-Transport-Security` (HSTS) headers, and DNS has `p=none` DMARC and unsigned DNSSEC.
 
 ![Claimed signatures on impeachsaraduterte.com compared against official COMELEC May 2025 registered voters for Cavite, Batanes, Metro Manila, and Total Philippines](assets/impeach-scale-comparison.svg)
 
@@ -38,9 +38,9 @@ A read-only inspection of the website's own HTML, JavaScript, `/api/counter.php`
 | What Is Technically Proven (`evidence/impeachsaraduterte/2026-12-14/`) | What This Audit Does Not Claim |
 |---|---|
 | `impeachsaraduterte.com` counts submissions synchronously via `POST /api/sign.php` with **zero email-inbox confirmation**, **zero voter/identity checks**, and **zero `"digital fingerprint"` fields** in the client JSON payload, despite claiming `"Total Verified Signatures"` and `"vetted"` human validation. | It does **not** claim what server-side logic `sign.php` or `counter.php` executes inside the private PHP backend (e.g., whether server-side IP/email deduplication or rate-limiting exists). |
-| `/api/counter.php` returns `18,063,530` summed across 83 non-zero entries (`0` gap, `36.13×` the `500,000` goal) — representing `26.40%` of all COMELEC May 2025 registered voters nationwide and `52%`–`60%` of registered voters in Metro Manila, Batanes, and Cavite — with zero public verifiable records. | It does **not** prove server-side database fabrication or operator intent; extraordinary demographic proportions and lack of auditability mean the `18.06M` claim remains **unverified**. |
-| The site has no standalone Privacy/Terms/About pages, lists only `juanlunacebu@gmail.com` as its privacy contact, and its `"I Agree"` button merely sets `display='none'` without transmitting a consent flag. | It does **not** make a formal legal ruling on Philippine Data Privacy Act (**RA 10173**) compliance—that authority belongs to the **National Privacy Commission (NPC)**. |
-| No malware, credential-stealing scripts, or third-party ad trackers were observed in the captured browser session, while origin responses omit CSP and HSTS headers. | It is **not** a penetration test or server-side security audit of the PHP hosting environment. |
+| `/api/counter.php` returns `18,063,530` summed across 83 non-zero geographic entries (`82` provinces + `Metro Manila`/NCR; `0` gap, `36.13×` the `500,000` goal) — equivalent to `26.40%` of COMELEC May 2025 registered voters nationwide and `52%`–`60%` of registered voters in Metro Manila, Batanes, and Cavite — with zero public verifiable records. | It does **not** prove server-side database fabrication or operator intent, nor prove that those exact shares of registered voters actually signed; without auditability, the `18.06M` claim remains **unverified**. |
+| The site has no standalone Privacy/Terms/About pages, lists no organization or public DPO (only `juanlunacebu@gmail.com`), and its `"I Agree"` button merely sets `display='none'` without transmitting a consent flag. | It does **not** establish a formal legal violation of Philippine Data Privacy Act (**RA 10173**)—only potential compliance and transparency concerns for the **National Privacy Commission (NPC)** to decide. |
+| No malware, credential-stealing scripts, or third-party ad trackers were observed in the captured browser session, while observed HTTP responses behind Cloudflare omit CSP and HSTS headers. | It is **not** a penetration test or server-side security audit of the PHP hosting environment, nor does it directly inspect origin headers bypassing Cloudflare. |
 
 ---
 
@@ -64,7 +64,7 @@ python3 scripts/verify_impeach.py --har /path/to/impeachsaraduterte.com.har --js
 ### Option B: Check Directly in Your Browser
 
 1. Open `https://impeachsaraduterte.com/` in a normal browser and pass any Cloudflare check.
-2. Open `https://impeachsaraduterte.com/api/counter.php` in the same browser tab to inspect the live JSON count and all 83 provincial figures directly.
+2. Open `https://impeachsaraduterte.com/api/counter.php` in the same browser tab to inspect the live JSON count and all 83 geographic figures (`82` provinces + `Metro Manila`) directly.
 3. Right-click → **View Page Source** (`Ctrl+U` / `Cmd+Option+U`) and inspect `notifySignEndpoint`, `markSigned`, `#privacyNotice`, and `lockFormIfSigned` in the inline `<script>`.
 
 ---
@@ -88,7 +88,7 @@ flowchart LR
   end
 
   subgraph Origin["PHP 8.3.37 / LiteSpeed Backend"]
-    CounterAPI["GET /api/counter.php?t=...<br/>count: 18,063,530<br/>83 provinces sum = 18,063,530 (0 gap)"]
+    CounterAPI["GET /api/counter.php?t=...<br/>count: 18,063,530<br/>82 prov. + NCR sum = 18,063,530 (0 gap)"]
     SignAPI["POST /api/sign.php<br/>{email, province, turnstileToken, clientTimestamp}<br/>Returns updated count immediately"]
   end
 
@@ -102,18 +102,18 @@ flowchart LR
 #### 1.2 Public API Discovery & Arithmetic Check (`GET /api/counter.php`)
 
 - **Clarifying prior commentary:** In his December 14, 2026 post (at ~9:52 PM PHT, when the site displayed `18,063,274`), **Art Samaniego Jr.** noted he had not identified a public API exposing records behind the 18M figure. From a browser session behind Cloudflare's challenge gate, `GET /api/counter.php?t=<timestamp>` **is** publicly readable and polled every 5 minutes (`300000` ms).
-- **Exact provincial reconciliation:** Unlike `convictsaranow.com`, `impeachsaraduterte.com` contains **no hardcoded client-side regional offset constants**. At `2026-12-14T14:18:45Z` (`10:18 PM PHT`), `/api/counter.php` returned `count: 18063530` (`+256` over the `18,063,274` shown in the 9:52 PM PHT screenshot ~26 minutes earlier) and `provinces` across **83** entries (`82` provinces plus `Metro Manila`):
-  - **Sum of all 83 provincial entries:** `18,063,530` (**`0` gap** vs. `count`).
-  - **Zero-count provinces:** `0` (every single province has at least `8,002` entries).
+- **Exact geographic reconciliation:** Unlike `convictsaranow.com`, `impeachsaraduterte.com` contains **no hardcoded client-side regional offset constants**. At `2026-12-14T14:18:45Z` (`10:18 PM PHT`), `/api/counter.php` returned `count: 18063530` (`+256` over the `18,063,274` shown in the 9:52 PM PHT screenshot ~26 minutes earlier) and `provinces` across **83** geographic entries (`82` Philippine provinces plus `Metro Manila`/NCR):
+  - **Sum of all 83 geographic entries:** `18,063,530` (**`0` gap** vs. `count`).
+  - **Zero-count entries:** `0` (every single entry has at least `8,002` submissions).
   - **Lowest / Highest:** `Batanes` (`8,002`) / `Metro Manila` (`3,930,103`).
   - **Goal mismatch:** `const GOAL = 500000;` — the displayed `18,063,530` is **`36.13×`** (`3,612.71%`) of the campaign's `500,000` goal, pinning `#progressBar` at `100%`.
 - **Opacity remains:** Although `counter.php` reconciles internally across provinces, it exposes only server-side aggregate integers—no anonymized records, verification timestamps, or public audit trail.
 
 #### 1.3 Official Demographic Scale Context (PSA 2024 POPCEN & COMELEC May 2025)
 
-Comparing the archived `/api/counter.php` figures (`2026-12-14T14:18:45Z`) against official **Philippine Statistics Authority (PSA) 2024 Census of Population** (Proclamation No. 973) and **COMELEC May 12, 2025 National & Local Elections** registered voter totals puts the claimed numbers in objective scale:
+Comparing the archived `/api/counter.php` figures (`2026-12-14T14:18:45Z`) against official **Philippine Statistics Authority (PSA) 2024 Census of Population** (Proclamation No. 973) and **COMELEC May 12, 2025 National & Local Elections** registered voter totals puts the claimed numbers in objective scale. Crucially, these ratios **do not prove that those exact percentages of registered voters signed**—without voter-ID checks, counts could include non-voters, multiple emails per person, repeat submissions, or automated traffic; rather, they show that the claimed submission counts are **equivalent to** these shares of the official voter rolls:
 
-| Jurisdiction | Claimed Signatures (`/api/counter.php`) | COMELEC May 2025 Registered Voters | Claimed % of Registered Voters | PSA 2024 Total Population | Claimed % of Total Population |
+| Jurisdiction | Claimed Count (`/api/counter.php`) | COMELEC May 2025 Registered Voters | Equivalent % of Registered Voters | PSA 2024 Total Population | Equivalent % of Total Population |
 |---|---:|---:|---:|---:|---:|
 | **Cavite** | `1,472,107` | `2,447,362` | **`60.15%`** | `4,573,884` | **`32.19%`** |
 | **Batanes** | `8,002` | `13,655` | **`58.60%`** | `18,937` | **`42.26%`** |
@@ -124,13 +124,13 @@ Comparing the archived `/api/counter.php` figures (`2026-12-14T14:18:45Z`) again
 
 ---
 
-### Pillar 2: `"Total Verified Signatures"` & `"Vetted"` Claims vs. Actual Signing Code
+### Pillar 2: No Email or Voter Identity Verification in the Public Client Workflow
 
 The homepage presents two strong validation claims to visitors:
 - Banner heading: **`Total Verified Signatures`**
 - Form fineprint: *"Our system captures your IP Address, digital fingerprint as part of the signature validation process. All signatures are vetted and performed by an actual human being."*
 
-Inspecting the actual client-side signing implementation (`evidence/impeachsaraduterte/2026-12-14/code-excerpts.md`) reveals four material gaps:
+Inspecting the actual client-side signing implementation (`evidence/impeachsaraduterte/2026-12-14/code-excerpts.md`) shows that its visible protections primarily address **automated bot submissions** (Cloudflare Turnstile `0x4AAAAAADNHUfHcpNnE3dxY`, honeypot `#website`, and a 3-second timer) rather than establishing email ownership or voter identity, revealing four material gaps:
 
 1. **Zero email-inbox confirmation or OTP:** `isValidEmail()` only checks syntax (`/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/`). Unlike `convictsaranow.com` (which sends a confirmation link to `/signature/confirm`), `impeachsaraduterte.com` has **no inbox verification step** in client code.
 2. **Synchronous counting on submit:** `notifySignEndpoint()` posts to `/api/sign.php`, immediately parses `data.count` / `data.provinces`, animates the counter, and shows: `"Thank you. Your signature has been counted and this browser is now marked as signed."` Unverified or typoed email addresses cannot be ruled out by the client before counting.
@@ -143,23 +143,23 @@ Inspecting the actual client-side signing implementation (`evidence/impeachsarad
      clientTimestamp: new Date().toISOString()
    })
    ```
-   While Cloudflare Turnstile performs bot-challenge checks and PHP receives the visitor's HTTP IP/headers at the server, **no client-side browser fingerprint hash/object is computed or transmitted**.
-4. **Client-side duplicate lock is browser-local:** `hasSigned()` / `markSigned()` relies on `localStorage` (`sara_impeachment_signature_signed_v1`) and a 365-day cookie (`sara_impeachment_signed`). Also, `#province` offers only 83 domestic options—there is no Overseas/OFW selection. (Whether `sign.php` enforces server-side deduplication cannot be determined from client inspection alone.)
+   While Cloudflare Turnstile performs bot-challenge checks and the server still automatically receives the visitor's HTTP IP address and headers, **no client-side browser fingerprint hash/object is computed or transmitted**.
+4. **Client-side duplicate lock is browser-local:** `hasSigned()` / `markSigned()` relies on `localStorage` (`sara_impeachment_signature_signed_v1`) and a 365-day cookie (`sara_impeachment_signed`). Also, `#province` offers only 83 domestic options (`82` provinces + `Metro Manila`)—there is no Overseas/OFW selection. (We cannot inspect the private PHP backend `sign.php` to verify whether any server-side IP/email validation or deduplication runs there.)
 
 ---
 
 ### Pillar 3: Privacy Governance (PH RA 10173) & Domain Provenance
 
-Under the Philippine **Data Privacy Act of 2012 (RA 10173)**, political opinions and affiliations are **Sensitive Personal Information** (Section 13). While formal compliance determinations belong to the **National Privacy Commission (NPC)**, several governance gaps are directly observable:
+Under the Philippine **Data Privacy Act of 2012 (RA 10173)**, political opinions and affiliations are **Sensitive Personal Information** (Section 3(l) / Section 13), requiring transparency, legitimate purpose, proportionality (Section 11), and specific prior consent or another lawful exception. Formal legal determinations belong exclusively to the **National Privacy Commission (NPC)**. The observations below represent **transparency and potential compliance concerns**, not independently proven legal violations:
 
-1. **No Privacy Policy, Terms of Service, or About Page:** The site is a single-page application with zero links to `/privacy`, `/terms`, or `/about`, no named legal entity or organizer, and no named Data Protection Officer (DPO).
-2. **Non-Recording `"I Agree"` Banner:** The fixed bottom `#privacyNotice` (`"Data Privacy Act Notice"`) states that *"By submitting or participating in this poll, you agree..."* (referring to the signature campaign as a *"poll"* and *"your vote"*). Clicking **`I Agree`** executes only:
+1. **No Standalone Privacy Policy, Terms of Service, or About Page:** The site is a single-page application with zero links to `/privacy`, `/terms`, or `/about`, no named legal entity or organizer, and no publicly displayed Data Protection Officer (DPO). (While RA 10173 requires appropriate disclosure and accountability upon request rather than strictly a URL named `/privacy`, omitting an identifiable controller/DPO makes accountability difficult for data subjects.)
+2. **Dismiss-Only `"I Agree"` Banner:** The fixed bottom `#privacyNotice` (`"Data Privacy Act Notice"`) states that *"By submitting or participating in this poll, you agree..."* (referring to the signature campaign as a *"poll"* and *"your vote"*). Clicking **`I Agree`** executes only:
    ```js
    document.getElementById('privacyNotice').style.display='none';
    ```
-   It records no consent timestamp, sets no flag, sends no consent field to `/api/sign.php`, and does not prevent form submission if ignored.
+   It records no consent timestamp, sets no flag, sends no consent field to `/api/sign.php`, and does not block submission if ignored. (While clicking Submit could potentially constitute electronic consent *if* preceded by sufficient, specific, informed disclosure, a dismiss-only banner paired with an unidentifiable controller raises legitimate consent-sufficiency concerns.)
 3. **Generic Gmail Privacy Contact + Inconsistent Obfuscation:** The notice directs data-privacy and deletion requests to a personal/free Gmail address (**`juanlunacebu@gmail.com`**). In HTML, it is protected by Cloudflare Email Protection (`data-cfemail="e9839c8887859c87888a8c8b9ca98e84888085c78a8684"`), yet the exact same email appears in **plaintext** inside `lockFormIfSigned()` in the inline `<script>`.
-4. **Anonymous Domain Registration (`2026-05-10`):** Registered **`2026-05-10T17:15:45Z`** (WHOIS; GoDaddy RDAP shows `2026-05-10T12:15:45Z`) via **GoDaddy.com, LLC**, with registrant masked by **Domains By Proxy, LLC**.
+4. **Private WHOIS Registration (`2026-05-10`):** Registered **`2026-05-10T17:15:45Z`** (WHOIS; GoDaddy RDAP shows `2026-05-10T12:15:45Z`) via **GoDaddy.com, LLC**, with registrant masked by **Domains By Proxy, LLC**. Using standard WHOIS privacy and a Gmail contact is not proof of malicious intent, though it is a transparency concern for a national political petition.
 
 ---
 
@@ -171,7 +171,7 @@ From passive infrastructure records and the sanitized browser capture, **no malw
 |---|---|---|
 | **Web Stack & Hosting** | PHP **`8.3.37`** on **LiteSpeed** behind **Cloudflare** (`dora`/`tim.ns.cloudflare.com`); Let's Encrypt TLS (`YE2`, valid `2026-11-03` to `2027-02-01`, SAN `*.impeachsaraduterte.com`, `impeachsaraduterte.com`). | Standard shared-hosting PHP stack fronted by Cloudflare CDN/WAF. |
 | **Bot Mitigation** | Cloudflare Managed Challenge on edge (`HTTP 403 cf-mitigated: challenge` for non-browser clients) + Turnstile widget (`0x4AAAAAADNHUfHcpNnE3dxY`) + honeypot `#website` + 3-second timer. | Strong edge bot gate; Turnstile protects form endpoint. |
-| **HTTP Security Headers (Origin)** | **Present:** `x-content-type-options: nosniff`, `x-frame-options: SAMEORIGIN`, `referrer-policy: strict-origin-when-cross-origin`, `permissions-policy: camera=(), microphone=(), geolocation=()`. **Missing:** `Content-Security-Policy` (CSP) and `Strict-Transport-Security` (HSTS) on `/` and `/api/counter.php`. Also exposes `x-powered-by: PHP/8.3.37`. | Partial hardening; missing CSP & HSTS on origin responses. |
+| **HTTP Security Headers (Observed Responses)** | **Present:** `x-content-type-options: nosniff`, `x-frame-options: SAMEORIGIN`, `referrer-policy: strict-origin-when-cross-origin`, `permissions-policy: camera=(), microphone=(), geolocation=()`. **Missing:** `Content-Security-Policy` (CSP) and `Strict-Transport-Security` (HSTS) on `/` and `/api/counter.php`. Also exposes `x-powered-by: PHP/8.3.37`. | Partial hardening; missing CSP & HSTS in observed responses behind Cloudflare (direct origin not probed). |
 | **Client DOM & Share Safety** | `renderProvinceBreakdown()` builds DOM nodes with `textContent` (avoiding `innerHTML` XSS); `shareTo()` validates against `ALLOWED_SHARE_PLATFORMS` and opens popups with `noopener,noreferrer`. | Clean client-side DOM/XSS hygiene. |
 | **Email & DNS Security** | MX `mx1/2/3-hosting.jellyfish.systems` (Namecheap hosting), SPF `include:spf.web-hosting.com ~all` (softfail), DMARC `"v=DMARC1; p=none;"` (monitor-only, no `rua`), **DNSSEC unsigned**, no `CAA` record. | Minimal email spoofing enforcement (`p=none`); unsigned DNSSEC. |
 
