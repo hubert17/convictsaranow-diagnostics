@@ -22,8 +22,8 @@
   <meta name="twitter:description" content="18.06M claimed with zero email confirmation steps and no Privacy/Terms pages. Plain English &amp; Taglish explainer.">
   <meta name="twitter:image" content="https://hubert17.github.io/convictsaranow-diagnostics/impeachsaraduterte/og-card.png?v=4">
 
-  <link rel="stylesheet" href="../styles.css?v=4">
-  <script defer src="app.js?v=4"></script>
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script defer src="app.js?v=5"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -42,6 +42,7 @@
       <nav class="site-tabs" aria-label="Audited websites">
         <a class="site-tab" href="../" data-tab-link="convict">convictsaranow.com</a>
         <a class="site-tab" href="./" aria-current="page" data-tab-link="impeach">impeachsaraduterte.com</a>
+        <a class="site-tab" href="../tapangatmalasakit/" data-tab-link="tapang">tapangatmalasakit.org</a>
       </nav>
     </div>
   </header>
@@ -311,7 +312,7 @@
     <section class="section-block" aria-labelledby="compare-heading">
       <h2 id="compare-heading" class="section-heading" data-i18n="cmpHeading">Side-by-Side With convictsaranow.com</h2>
       <p>
-        <span data-i18n="cmpIntroBefore">Both sites claim tens of millions of "Total Verified Signatures" without public audit records, but their technical implementations differ sharply. See the full </span><a class="inline-link" href="../" data-tab-link="convict" data-i18n="cmpIntroLink">convictsaranow.com tab</a><span data-i18n="cmpIntroAfter"> for its complete breakdown.</span>
+        <span data-i18n="cmpIntroBefore">Compare all three campaign sites inspected on Dec 14, 2026: </span><a class="inline-link" href="../" data-tab-link="convict" data-i18n="cmpIntroLink">convictsaranow.com</a><span data-i18n="cmpIntroMid"> and </span><a class="inline-link" href="../tapangatmalasakit/" data-tab-link="tapang" data-i18n="cmpIntroLink2">tapangatmalasakit.org</a><span data-i18n="cmpIntroAfter">.</span>
       </p>
       <div tabindex="0" role="region" aria-labelledby="cmp-caption" class="table-wrapper">
         <table>
@@ -321,6 +322,7 @@
               <th data-i18n="cmpColAspect">Aspect</th>
               <th>convictsaranow.com</th>
               <th>impeachsaraduterte.com</th>
+              <th>tapangatmalasakit.org</th>
             </tr>
           </thead>
           <tbody>
@@ -328,31 +330,37 @@
               <th data-i18n="cmpRowAge">Domain Registered</th>
               <td data-label="convictsaranow.com">Dec 11, 2026 (3 days old)</td>
               <td data-label="impeachsaraduterte.com">May 10, 2026 (~7 months old)</td>
+              <td data-label="tapangatmalasakit.org">Dec 10, 2026 (4 days old)</td>
             </tr>
             <tr>
               <th data-i18n="cmpRowTotal">Claimed Headline Total</th>
-              <td data-label="convictsaranow.com">24,902,994 (99.97% unverified baseline)</td>
+              <td data-label="convictsaranow.com">24,902,994 (99.97% baseline)</td>
               <td data-label="impeachsaraduterte.com">18,063,530 (36.1× its 500K goal)</td>
+              <td data-label="tapangatmalasakit.org">311,389 ("sent" = mailto: opens)</td>
             </tr>
             <tr>
               <th data-i18n="cmpRowOffsets">Client-Side Offsets</th>
-              <td data-label="convictsaranow.com">Yes (24,893,556 hardcoded in JS)</td>
-              <td data-label="impeachsaraduterte.com">No (83 API provinces sum to total)</td>
+              <td data-label="convictsaranow.com">Yes (24,893,556 in JS)</td>
+              <td data-label="impeachsaraduterte.com">No (83 API provinces sum)</td>
+              <td data-label="tapangatmalasakit.org">No (live RPCs + "How we count")</td>
             </tr>
             <tr>
-              <th data-i18n="cmpRowEmail">Email Confirmation Step</th>
+              <th data-i18n="cmpRowEmail">Email Confirmation / Delivery</th>
               <td data-label="convictsaranow.com">Yes (7,941 confirmed in API)</td>
-              <td data-label="impeachsaraduterte.com">No (counted immediately on submit)</td>
+              <td data-label="impeachsaraduterte.com">No (counted immediately)</td>
+              <td data-label="tapangatmalasakit.org">Sent from user's own email app</td>
             </tr>
             <tr>
               <th data-i18n="cmpRowPrivacy">Privacy / Terms Pages</th>
-              <td data-label="convictsaranow.com">Has /terms, but says "closed draft"</td>
-              <td data-label="impeachsaraduterte.com">None (non-recording "I Agree" banner)</td>
+              <td data-label="convictsaranow.com">Has /terms, says "closed draft"</td>
+              <td data-label="impeachsaraduterte.com">None (fake "I Agree" banner)</td>
+              <td data-label="tapangatmalasakit.org">In-app notice + deletion; /privacy 404</td>
             </tr>
             <tr>
-              <th data-i18n="cmpRowContact">Privacy Contact</th>
+              <th data-i18n="cmpRowContact">Privacy Contact / Org</th>
               <td data-label="convictsaranow.com">DPM / newsph2000@gmail.com</td>
               <td data-label="impeachsaraduterte.com">juanlunacebu@gmail.com (no org)</td>
+              <td data-label="tapangatmalasakit.org">Tapang at Malasakit (no DPO/email)</td>
             </tr>
           </tbody>
         </table>

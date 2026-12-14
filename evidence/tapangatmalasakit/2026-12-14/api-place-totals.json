@@ -1,0 +1,996 @@
+[
+  {
+    "country": "PH",
+    "province": "Metro Manila",
+    "n": 43125,
+    "n_located": 25953,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Davao del Sur",
+    "n": 22716,
+    "n_located": 14360,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Cebu",
+    "n": 20878,
+    "n_located": 12574,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "AE",
+    "province": "",
+    "n": 12991,
+    "n_located": 8994,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Cavite",
+    "n": 12415,
+    "n_located": 7764,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "SA",
+    "province": "",
+    "n": 10145,
+    "n_located": 7246,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Misamis Oriental",
+    "n": 7842,
+    "n_located": 4855,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Rizal",
+    "n": 7230,
+    "n_located": 4810,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Laguna",
+    "n": 7203,
+    "n_located": 4460,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Bulacan",
+    "n": 7190,
+    "n_located": 4485,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "CA",
+    "province": "",
+    "n": 5851,
+    "n_located": 4125,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "South Cotabato",
+    "n": 5764,
+    "n_located": 3475,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Davao del Norte",
+    "n": 5748,
+    "n_located": 3425,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "US",
+    "province": "",
+    "n": 5421,
+    "n_located": 3699,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "HK",
+    "province": "",
+    "n": 4976,
+    "n_located": 3044,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Zamboanga del Sur",
+    "n": 4929,
+    "n_located": 2853,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Negros Occidental",
+    "n": 4844,
+    "n_located": 2805,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Leyte",
+    "n": 4796,
+    "n_located": 2733,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Batangas",
+    "n": 4662,
+    "n_located": 2805,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Pampanga",
+    "n": 4560,
+    "n_located": 2761,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Bohol",
+    "n": 3917,
+    "n_located": 2145,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Bukidnon",
+    "n": 3909,
+    "n_located": 2269,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Agusan del Norte",
+    "n": 3730,
+    "n_located": 2118,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "QA",
+    "province": "",
+    "n": 3724,
+    "n_located": 2586,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Lanao del Norte",
+    "n": 3362,
+    "n_located": 1975,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Cotabato",
+    "n": 3262,
+    "n_located": 1657,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "AU",
+    "province": "",
+    "n": 3094,
+    "n_located": 2059,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "JP",
+    "province": "",
+    "n": 3072,
+    "n_located": 1929,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "SG",
+    "province": "",
+    "n": 2925,
+    "n_located": 1840,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Iloilo",
+    "n": 2810,
+    "n_located": 1520,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "GB",
+    "province": "",
+    "n": 2653,
+    "n_located": 1796,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "KW",
+    "province": "",
+    "n": 2633,
+    "n_located": 1626,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Negros Oriental",
+    "n": 2516,
+    "n_located": 1396,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Pangasinan",
+    "n": 2369,
+    "n_located": 1264,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Surigao del Sur",
+    "n": 2272,
+    "n_located": 1292,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Davao de Oro",
+    "n": 2210,
+    "n_located": 1147,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Nueva Ecija",
+    "n": 2151,
+    "n_located": 1286,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Surigao del Norte",
+    "n": 2025,
+    "n_located": 1175,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Zamboanga del Norte",
+    "n": 1981,
+    "n_located": 1123,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Davao Oriental",
+    "n": 1948,
+    "n_located": 1079,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Maguindanao del Norte",
+    "n": 1840,
+    "n_located": 1270,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Agusan del Sur",
+    "n": 1835,
+    "n_located": 933,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Misamis Occidental",
+    "n": 1831,
+    "n_located": 1035,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "TW",
+    "province": "",
+    "n": 1812,
+    "n_located": 1178,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Quezon",
+    "n": 1763,
+    "n_located": 1027,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "NZ",
+    "province": "",
+    "n": 1747,
+    "n_located": 1241,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Southern Leyte",
+    "n": 1580,
+    "n_located": 917,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Lanao del Sur",
+    "n": 1443,
+    "n_located": 797,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Tarlac",
+    "n": 1405,
+    "n_located": 817,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Samar",
+    "n": 1314,
+    "n_located": 750,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Benguet",
+    "n": 1313,
+    "n_located": 718,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Sultan Kudarat",
+    "n": 1291,
+    "n_located": 732,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Bataan",
+    "n": 1256,
+    "n_located": 738,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Albay",
+    "n": 1250,
+    "n_located": 608,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Palawan",
+    "n": 1247,
+    "n_located": 791,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Zambales",
+    "n": 1117,
+    "n_located": 680,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "MY",
+    "province": "",
+    "n": 1105,
+    "n_located": 760,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Zamboanga Sibugay",
+    "n": 1060,
+    "n_located": 565,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "KR",
+    "province": "",
+    "n": 1023,
+    "n_located": 700,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Camarines Sur",
+    "n": 1001,
+    "n_located": 555,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Isabela",
+    "n": 972,
+    "n_located": 521,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Aklan",
+    "n": 947,
+    "n_located": 472,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "IT",
+    "province": "",
+    "n": 938,
+    "n_located": 606,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "XX",
+    "province": "",
+    "n": 893,
+    "n_located": 0,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "TH",
+    "province": "",
+    "n": 887,
+    "n_located": 654,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "DE",
+    "province": "",
+    "n": 875,
+    "n_located": 567,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Oriental Mindoro",
+    "n": 835,
+    "n_located": 478,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Northern Samar",
+    "n": 788,
+    "n_located": 450,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "BH",
+    "province": "",
+    "n": 787,
+    "n_located": 469,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Antique",
+    "n": 786,
+    "n_located": 315,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Eastern Samar",
+    "n": 761,
+    "n_located": 440,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Sarangani",
+    "n": 715,
+    "n_located": 415,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Cagayan",
+    "n": 713,
+    "n_located": 314,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Masbate",
+    "n": 702,
+    "n_located": 402,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "ES",
+    "province": "",
+    "n": 692,
+    "n_located": 469,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Capiz",
+    "n": 641,
+    "n_located": 318,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "OM",
+    "province": "",
+    "n": 607,
+    "n_located": 401,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Sorsogon",
+    "n": 574,
+    "n_located": 315,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "La Union",
+    "n": 564,
+    "n_located": 331,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "FR",
+    "province": "",
+    "n": 542,
+    "n_located": 344,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "IL",
+    "province": "",
+    "n": 510,
+    "n_located": 323,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "MO",
+    "province": "",
+    "n": 503,
+    "n_located": 305,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Basilan",
+    "n": 471,
+    "n_located": 238,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "IE",
+    "province": "",
+    "n": 452,
+    "n_located": 305,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "XS",
+    "province": "",
+    "n": 432,
+    "n_located": 0,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Camarines Norte",
+    "n": 423,
+    "n_located": 225,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "NL",
+    "province": "",
+    "n": 418,
+    "n_located": 273,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "NO",
+    "province": "",
+    "n": 409,
+    "n_located": 264,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Sulu",
+    "n": 406,
+    "n_located": 221,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Davao Occidental",
+    "n": 405,
+    "n_located": 217,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Maguindanao del Sur",
+    "n": 399,
+    "n_located": 209,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Nueva Vizcaya",
+    "n": 391,
+    "n_located": 221,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Biliran",
+    "n": 381,
+    "n_located": 208,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "FI",
+    "province": "",
+    "n": 353,
+    "n_located": 262,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "CN",
+    "province": "",
+    "n": 349,
+    "n_located": 183,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Occidental Mindoro",
+    "n": 349,
+    "n_located": 214,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Ilocos Sur",
+    "n": 344,
+    "n_located": 190,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PL",
+    "province": "",
+    "n": 292,
+    "n_located": 191,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "HR",
+    "province": "",
+    "n": 288,
+    "n_located": 199,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "TR",
+    "province": "",
+    "n": 277,
+    "n_located": 174,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Abra",
+    "n": 274,
+    "n_located": 73,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Romblon",
+    "n": 260,
+    "n_located": 145,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "VN",
+    "province": "",
+    "n": 258,
+    "n_located": 191,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Ilocos Norte",
+    "n": 251,
+    "n_located": 117,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "MT",
+    "province": "",
+    "n": 249,
+    "n_located": 174,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "PH",
+    "province": "Dinagat Islands",
+    "n": 244,
+    "n_located": 130,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "CZ",
+    "province": "",
+    "n": 234,
+    "n_located": 176,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Siquijor",
+    "n": 226,
+    "n_located": 131,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "SE",
+    "province": "",
+    "n": 225,
+    "n_located": 153,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Aurora",
+    "n": 221,
+    "n_located": 128,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "DK",
+    "province": "",
+    "n": 218,
+    "n_located": 135,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "CY",
+    "province": "",
+    "n": 211,
+    "n_located": 140,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "BE",
+    "province": "",
+    "n": 209,
+    "n_located": 136,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "BN",
+    "province": "",
+    "n": 205,
+    "n_located": 127,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "GR",
+    "province": "",
+    "n": 202,
+    "n_located": 113,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "PH",
+    "province": "Camiguin",
+    "n": 194,
+    "n_located": 99,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Tawi-Tawi",
+    "n": 194,
+    "n_located": 119,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "JO",
+    "province": "",
+    "n": 176,
+    "n_located": 128,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "PH",
+    "province": "Catanduanes",
+    "n": 175,
+    "n_located": 78,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "AT",
+    "province": "",
+    "n": 169,
+    "n_located": 97,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "CH",
+    "province": "",
+    "n": 154,
+    "n_located": 84,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "LB",
+    "province": "",
+    "n": 154,
+    "n_located": 98,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Kalinga",
+    "n": 146,
+    "n_located": 62,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Marinduque",
+    "n": 126,
+    "n_located": 63,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "ID",
+    "province": "",
+    "n": 123,
+    "n_located": 76,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PG",
+    "province": "",
+    "n": 122,
+    "n_located": 72,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "PH",
+    "province": "Guimaras",
+    "n": 120,
+    "n_located": 66,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Ifugao",
+    "n": 116,
+    "n_located": 53,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "KH",
+    "province": "",
+    "n": 113,
+    "n_located": 71,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Mountain Province",
+    "n": 113,
+    "n_located": 50,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "RO",
+    "province": "",
+    "n": 113,
+    "n_located": 74,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "PH",
+    "province": "Quirino",
+    "n": 112,
+    "n_located": 55,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "GU",
+    "province": "",
+    "n": 107,
+    "n_located": 64,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "EG",
+    "province": "",
+    "n": 101,
+    "n_located": 64,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "ZA",
+    "province": "",
+    "n": 96,
+    "n_located": 15,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "PH",
+    "province": "Apayao",
+    "n": 80,
+    "n_located": 19,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "MV",
+    "province": "",
+    "n": 53,
+    "n_located": 26,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "LY",
+    "province": "",
+    "n": 47,
+    "n_located": 33,
+    "since": "2026-12-11"
+  },
+  {
+    "country": "MP",
+    "province": "",
+    "n": 36,
+    "n_located": 21,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "PW",
+    "province": "",
+    "n": 30,
+    "n_located": 21,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "PH",
+    "province": "Batanes",
+    "n": 26,
+    "n_located": 8,
+    "since": "2026-12-12"
+  },
+  {
+    "country": "IQ",
+    "province": "",
+    "n": 23,
+    "n_located": 13,
+    "since": "2026-12-12"
+  }
+]

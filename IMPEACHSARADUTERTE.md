@@ -2,7 +2,7 @@
 
 **Independent code, public API, security, and data-integrity inspection of `https://impeachsaraduterte.com/`**
 
-> **Diagnostics Index:** [`convictsaranow.com` Report](README.md) · [`impeachsaraduterte.com` Report](IMPEACHSARADUTERTE.md) · **Public Explainer Tabs:** [`convictsaranow.com`](https://hubert17.github.io/convictsaranow-diagnostics/) | [`impeachsaraduterte.com`](https://hubert17.github.io/convictsaranow-diagnostics/impeachsaraduterte/)
+> **Diagnostics Index:** [`convictsaranow.com` Report](README.md) · [`impeachsaraduterte.com` Report](IMPEACHSARADUTERTE.md) · [`tapangatmalasakit.org` Report](TAPANGATMALASAKIT.md) · **Public Explainer Tabs:** [`convictsaranow.com`](https://hubert17.github.io/convictsaranow-diagnostics/) | [`impeachsaraduterte.com`](https://hubert17.github.io/convictsaranow-diagnostics/impeachsaraduterte/) | [`tapangatmalasakit.org`](https://hubert17.github.io/convictsaranow-diagnostics/tapangatmalasakit/)
 
 - **Browser Snapshot Captured:** `2026-12-14T14:18:45Z` (UTC) / `22:18 PHT` (via sanitized browser HAR; direct non-browser requests encounter Cloudflare Managed Challenge `HTTP 403`)
 - **Public Explainer (GitHub Pages):** [`https://hubert17.github.io/convictsaranow-diagnostics/impeachsaraduterte/`](https://hubert17.github.io/convictsaranow-diagnostics/impeachsaraduterte/)

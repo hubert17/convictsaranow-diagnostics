@@ -1,0 +1,165 @@
+# HTTP Headers & TLS Certificate Snapshot for tapangatmalasakit.org
+# Captured (UTC): 2026-12-14T14:52:42Z
+
+=== GET https://tapangatmalasakit.org/ ===
+HTTP/2 200 
+date: Mon, 14 Dec 2026 14:52:42 GMT
+content-type: text/html
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+strict-transport-security: max-age=31536000
+content-security-policy: frame-ancestors 'none'
+cross-origin-opener-policy: same-origin-allow-popups
+permissions-policy: camera=(), microphone=(), geolocation=(self)
+referrer-policy: strict-origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=GovDtWcQu1%2BB29Bd%2FrJBs5aJpFJtqw%2BU9KLnIhz4hyUsD8Xp%2BkL%2FPOzKSPjqU4dDXI1zSe0c1p7z7FyQ6zyGPYD4H8ceq%2FAQsDyxz3QEtGV9gLYnuqQkINAX6g0YYrhkWgj6A8y8JuE%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a69e08abfe81e472-CGY
+alt-svc: h3=":443"; ma=86400
+
+
+=== GET http://tapangatmalasakit.org/ (plaintext HTTP check — returns 200 without HTTPS redirect) ===
+HTTP/1.1 200 OK
+Date: Mon, 14 Dec 2026 14:52:42 GMT
+Content-Type: text/html
+Connection: keep-alive
+CF-Cache-Status: HIT
+Cache-Control: public, max-age=0, must-revalidate
+Strict-Transport-Security: max-age=31536000
+content-security-policy: frame-ancestors 'none'
+cross-origin-opener-policy: same-origin-allow-popups
+permissions-policy: camera=(), microphone=(), geolocation=(self)
+referrer-policy: strict-origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=lVv9WnkEkdNSI%2FoiwkGS%2BfgNJUaQz%2Fw%2BMdzDodmk9Jx%2ByaNSTPNC7%2FAYHX8zO%2FDgAN6gK1bsefpfv22iMwZygaeXfk8NGlWoqMqvwQRcw781ysCvpk%2Fhheg4lN%2FZFl1NGwo%2Bn0BcuSM%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a69e08ac4aeb1879-CGY
+alt-svc: h3=":443"; ma=86400
+
+
+=== GET https://www.tapangatmalasakit.org/ ===
+curl: (6) Could not resolve host: www.tapangatmalasakit.org
+
+=== GET https://tapangatmalasakit.org/robots.txt ===
+HTTP/2 200 
+date: Mon, 14 Dec 2026 14:52:42 GMT
+content-type: text/plain
+content-length: 109
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+etag: "86591de681029066767a7b395c07c5e1"
+strict-transport-security: max-age=31536000
+content-security-policy: frame-ancestors 'none'
+cross-origin-opener-policy: same-origin-allow-popups
+permissions-policy: camera=(), microphone=(), geolocation=(self)
+referrer-policy: strict-origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=wNiaqkziNs42vlydnAKhcyKJYdsHboGuoC0XXUnA26S23uGW9KjzuZKqhHHSOVc%2Bu8rZ8al9Irpo07T4DzCM2D0K4Rok6JJyUt0iT0cQiP00FuHUYVXejy4NiQv3HmSUTwA0BB6mebM%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a69e08acb883a9ac-CGY
+alt-svc: h3=":443"; ma=86400
+
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Allow: /
+
+Sitemap: https://tapangatmalasakit.org/sitemap.xml
+
+=== GET https://tapangatmalasakit.org/sitemap.xml ===
+HTTP/2 200 
+date: Mon, 14 Dec 2026 14:52:42 GMT
+content-type: application/xml
+content-length: 226
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+etag: "4ccae6c41a77152854495d6c019f8d93"
+strict-transport-security: max-age=31536000
+content-security-policy: frame-ancestors 'none'
+cross-origin-opener-policy: same-origin-allow-popups
+permissions-policy: camera=(), microphone=(), geolocation=(self)
+referrer-policy: strict-origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=lo4Xg%2BOxtjuweZ4wYb88wqH%2BF5MAJ5CJAbZSSe5SeHwvNPZNBSMvEMuAZvEatYgenmx%2F6CPHQ2qC6Vqjuz%2BeiTalh84Rg4D4mvZvWKm%2FYtWye83iEUxmvatmwP%2Fs8%2FTOTg2HwFw%2Fs%2Fs%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a69e08acfd7dde23-CGY
+alt-svc: h3=":443"; ma=86400
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tapangatmalasakit.org/</loc></url>
+  <url><loc>https://tapangatmalasakit.org/letter</loc></url>
+</urlset>
+
+=== GET https://tapangatmalasakit.org/letter (no redirect) ===
+HTTP/2 307 
+date: Mon, 14 Dec 2026 14:52:42 GMT
+location: /letter/
+strict-transport-security: max-age=31536000
+content-security-policy: frame-ancestors 'none'
+cross-origin-opener-policy: same-origin-allow-popups
+permissions-policy: camera=(), microphone=(), geolocation=(self)
+referrer-policy: strict-origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=8q9UStbqJPRsEgspzvwUtCa%2FO%2BKprftIJ7zzSpMMCtAIGrHA2bD0OtcDUe1LjW%2FfpzABUrnwcQGPP0WYqFQE%2FzrR9TCUMtxv12a3BGBCDrauDJ244PxWJSeLdJokrMKfxYFKVRR13So%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a69e08ad49805b7a-CGY
+alt-svc: h3=":443"; ma=86400
+
+
+=== GET /privacy, /terms, /about (404 checks) ===
+--- /privacy ---
+HTTP/2 404 
+date: Mon, 14 Dec 2026 14:52:42 GMT
+content-type: text/html
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+strict-transport-security: max-age=31536000
+content-security-policy: frame-ancestors 'none'
+cross-origin-opener-policy: same-origin-allow-popups
+--- /terms ---
+HTTP/2 404 
+date: Mon, 14 Dec 2026 14:52:42 GMT
+content-type: text/html
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+strict-transport-security: max-age=31536000
+content-security-policy: frame-ancestors 'none'
+cross-origin-opener-policy: same-origin-allow-popups
+--- /about ---
+HTTP/2 404 
+date: Mon, 14 Dec 2026 14:52:42 GMT
+content-type: text/html
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+strict-transport-security: max-age=31536000
+content-security-policy: frame-ancestors 'none'
+cross-origin-opener-policy: same-origin-allow-popups
+--- /favicon.ico ---
+HTTP/2 404 
+date: Mon, 14 Dec 2026 14:52:42 GMT
+content-type: text/html
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+strict-transport-security: max-age=31536000
+content-security-policy: frame-ancestors 'none'
+cross-origin-opener-policy: same-origin-allow-popups
+
+=== TLS Certificate (tapangatmalasakit.org:443) ===
+subject=CN=tapangatmalasakit.org
+issuer=C=US, O=Google Trust Services, CN=WE1
+notBefore=Dec 10 11:36:14 2026 GMT
+notAfter=Feb  8 10:23:46 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:tapangatmalasakit.org, DNS:*.tapangatmalasakit.org

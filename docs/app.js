@@ -336,7 +336,12 @@
 
     for (const tab of tabLinks) {
       const target = tab.getAttribute("data-tab-link");
-      const base = target === "impeach" ? "impeachsaraduterte/" : "./";
+      const base =
+        target === "impeach"
+          ? "impeachsaraduterte/"
+          : target === "tapang"
+            ? "tapangatmalasakit/"
+            : "./";
       tab.href = next === "taglish" ? `${base}?lang=taglish` : base;
     }
 

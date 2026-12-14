@@ -1,0 +1,28 @@
+{
+  "slug": "senate-trial-acquit",
+  "version": 7,
+  "publishedAt": "2026-12-12T13:24:10.894476+00:00",
+  "approvedLangs": [
+    "en",
+    "tl",
+    "bis"
+  ],
+  "settings": {
+    "test_mode": false,
+    "public_map": true,
+    "test_email": "tayocommune@gmail.com",
+    "test_mobile": "09673116305",
+    "rotate_photos": true,
+    "split_enabled": false
+  },
+  "pubmatUrl": "https://example.org/pubmat/en",
+  "emailLimit": 2000,
+  "targetCount": 24,
+  "targetsWithEmail": 20,
+  "targetsWithoutEmail": [
+    "Jinggoy Estrada",
+    "Loren Legarda",
+    "Bato dela Rosa",
+    "Rodante Marcoleta"
+  ]
+}

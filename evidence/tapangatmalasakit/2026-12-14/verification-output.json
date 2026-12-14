@@ -1,0 +1,189 @@
+{
+  "capturedAtUtc": "2026-12-14T14:52:29Z",
+  "target": "https://tapangatmalasakit.org",
+  "methodology": "Passive read-only HTTP GET checks on public pages and PIR RDAP, plus read-only POST RPC calls identical to initial browser load.",
+  "rdap": {
+    "status": 200,
+    "ok": true,
+    "error": null,
+    "parsed": {
+      "domain": "tapangatmalasakit.org",
+      "registrationDate": "2026-12-10T10:53:14.972Z",
+      "expirationDate": "2027-12-10T10:53:14.972Z",
+      "lastChangedDate": "2026-12-10T11:39:00.728Z",
+      "registrar": "Cloudflare, Inc.",
+      "nameservers": [
+        "dilbert.ns.cloudflare.com",
+        "serenity.ns.cloudflare.com"
+      ],
+      "dnssecSigned": true
+    }
+  },
+  "endpoints": {
+    "httpsApex": {
+      "status": 200,
+      "bytes": 242388,
+      "sha256": "cd07cf0136f18b1bfa4846c318fbbac03f69922a661c838e6dc2882858ac4197",
+      "securityHeaders": {
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "frame-ancestors 'none'",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "cross-origin-opener-policy": "same-origin-allow-popups"
+      }
+    },
+    "httpApexNoRedirect": {
+      "status": 200,
+      "location": null,
+      "returnsPlaintext200WithoutRedirect": true
+    },
+    "/letter": {
+      "status": 307,
+      "location": "/letter/"
+    },
+    "/privacy": {
+      "status": 404
+    },
+    "/terms": {
+      "status": 404
+    },
+    "/about": {
+      "status": 404
+    }
+  },
+  "clientCodeAudit": {
+    "metaCsp": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-GyvxdRQd9kjyXvccHmEW+z+Q5FySy4PjVZBgTHDQuxQ=' 'sha256-lZG49blYohF7dobvuaXqH1qIzD0qu+tSHq49H/bbFN8='; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://bnfnbaoszetkewdqulcr.supabase.co; connect-src 'self' https://bnfnbaoszetkewdqulcr.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'",
+    "publishableKeyFound": true,
+    "turnstileKey": "0x4AAAAAAGuk-6LZYehIqSBX",
+    "supabaseOrigin": "https://bnfnbaoszetkewdqulcr.supabase.co",
+    "pollIntervalMs": 30000,
+    "mailDomain": "tapangatmalasakit.org",
+    "optinDefault": false,
+    "hasHowWeCountDisclosure": true,
+    "hasInAppPrivacyScreen": true,
+    "hasLeaveForm": true,
+    "hasMailtoDelivery": true,
+    "hasDirectSupabaseRecordActions": true,
+    "hasWorkerConfirmEndpoint": true,
+    "hasContactEmailOrDpoInPrivacyScreen": false
+  },
+  "publicTotals": {
+    "confirmed": 596715,
+    "countries": 57,
+    "provinces": 83,
+    "engagements": 1242532,
+    "petitions_prepared": 311389
+  },
+  "placeTotalsSummary": {
+    "totalRows": 142,
+    "phRows": 83,
+    "intlRows": 59,
+    "totalPlaced": 317659,
+    "totalGpsPinned": 193721,
+    "gpsPinnedPercent": 60.98,
+    "phPlaced": 240355,
+    "intlPlaced": 77304,
+    "top10": [
+      {
+        "country": "PH",
+        "province": "Metro Manila",
+        "n": 43125,
+        "n_located": 25953,
+        "since": "2026-12-11"
+      },
+      {
+        "country": "PH",
+        "province": "Davao del Sur",
+        "n": 22716,
+        "n_located": 14360,
+        "since": "2026-12-11"
+      },
+      {
+        "country": "PH",
+        "province": "Cebu",
+        "n": 20878,
+        "n_located": 12574,
+        "since": "2026-12-11"
+      },
+      {
+        "country": "AE",
+        "province": "",
+        "n": 12991,
+        "n_located": 8994,
+        "since": "2026-12-11"
+      },
+      {
+        "country": "PH",
+        "province": "Cavite",
+        "n": 12415,
+        "n_located": 7764,
+        "since": "2026-12-11"
+      },
+      {
+        "country": "SA",
+        "province": "",
+        "n": 10145,
+        "n_located": 7246,
+        "since": "2026-12-11"
+      },
+      {
+        "country": "PH",
+        "province": "Misamis Oriental",
+        "n": 7842,
+        "n_located": 4855,
+        "since": "2026-12-11"
+      },
+      {
+        "country": "PH",
+        "province": "Rizal",
+        "n": 7230,
+        "n_located": 4810,
+        "since": "2026-12-11"
+      },
+      {
+        "country": "PH",
+        "province": "Laguna",
+        "n": 7203,
+        "n_located": 4460,
+        "since": "2026-12-11"
+      },
+      {
+        "country": "PH",
+        "province": "Bulacan",
+        "n": 7190,
+        "n_located": 4485,
+        "since": "2026-12-11"
+      }
+    ]
+  },
+  "liveCampaignSummary": {
+    "slug": "senate-trial-acquit",
+    "version": 7,
+    "publishedAt": "2026-12-12T13:24:10.894476+00:00",
+    "approvedLangs": [
+      "en",
+      "tl",
+      "bis"
+    ],
+    "settings": {
+      "test_mode": false,
+      "public_map": true,
+      "test_email": "tayocommune@gmail.com",
+      "test_mobile": "09673116305",
+      "rotate_photos": true,
+      "split_enabled": false
+    },
+    "pubmatUrl": "https://example.org/pubmat/en",
+    "emailLimit": 2000,
+    "targetCount": 24,
+    "targetsWithEmail": 20,
+    "targetsWithoutEmail": [
+      "Jinggoy Estrada",
+      "Loren Legarda",
+      "Bato dela Rosa",
+      "Rodante Marcoleta"
+    ]
+  }
+}

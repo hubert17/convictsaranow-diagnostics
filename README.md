@@ -7,7 +7,7 @@
 - **Reproducible Verifier:** [`scripts/verify.py`](scripts/verify.py) (zero third-party dependencies, Python 3 stdlib, strictly read-only)
 - **Archived Evidence:** [`evidence/2026-12-14/`](evidence/2026-12-14/) (raw API responses, headers, DNS/RDAP, `/terms` snapshot, JS excerpts, SHA-256 checksums)
 
-> **Diagnostics Index:** [`convictsaranow.com` Report](README.md) · [`impeachsaraduterte.com` Report](IMPEACHSARADUTERTE.md) · **Public Explainer Tabs:** [`convictsaranow.com`](https://hubert17.github.io/convictsaranow-diagnostics/) | [`impeachsaraduterte.com`](https://hubert17.github.io/convictsaranow-diagnostics/impeachsaraduterte/)
+> **Diagnostics Index:** [`convictsaranow.com` Report](README.md) · [`impeachsaraduterte.com` Report](IMPEACHSARADUTERTE.md) · [`tapangatmalasakit.org` Report](TAPANGATMALASAKIT.md) · **Public Explainer Tabs:** [`convictsaranow.com`](https://hubert17.github.io/convictsaranow-diagnostics/) | [`impeachsaraduterte.com`](https://hubert17.github.io/convictsaranow-diagnostics/impeachsaraduterte/) | [`tapangatmalasakit.org`](https://hubert17.github.io/convictsaranow-diagnostics/tapangatmalasakit/)
 
 ---
 
@@ -249,20 +249,20 @@ Inspecting `25c8mg0dgnhaj.js` (modules `66807`, `89972`) and `2l30_gk3ujz_y.js` 
 
 ---
 
-## Side-by-Side Comparison: `convictsaranow.com` vs. `impeachsaraduterte.com`
+## Side-by-Side Comparison: Three Audited Campaign Websites
 
-Both sites were inspected on December 14, 2026 using strictly read-only methods (see [`IMPEACHSARADUTERTE.md`](IMPEACHSARADUTERTE.md) for full primary evidence on `impeachsaraduterte.com`):
+All three sites were inspected on December 14, 2026 using strictly read-only methods (see [`IMPEACHSARADUTERTE.md`](IMPEACHSARADUTERTE.md) and [`TAPANGATMALASAKIT.md`](TAPANGATMALASAKIT.md) for full primary evidence):
 
-| Technical Dimension | `convictsaranow.com` (`12:25Z` / `20:25 PHT`) | `impeachsaraduterte.com` (`14:18Z` / `22:18 PHT`) |
-|---|---|---|
-| **Domain Registered / Proxy** | `2026-12-11` (3 days old) · GoDaddy / Domains By Proxy | `2026-05-10` (~7 months old) · GoDaddy / Domains By Proxy |
-| **Hosting & Web Stack** | Next.js App Router on Vercel | PHP `8.3.37` / LiteSpeed behind Cloudflare Challenge |
-| **Displayed Headline Total** | `24,902,994` (`"Total Verified Signatures"` in EN) | `18,063,530` (`"Total Verified Signatures"`, `36.13×` `500K` goal) |
-| **Hardcoded Client-Side Offsets** | **Yes** (`24,893,556` fixed offsets in client JS; `1,497` gap vs. headline) | **No** (`83` provinces in `/api/counter.php` sum to `18,063,530`, `0` gap) |
-| **Public Auditability of Counter** | `/api/public/stats` shows **`7,941`** online confirmations (`0.0319%`); `99.97%` unverified baseline | `/api/counter.php` exposes opaque aggregates only (`26.4%` of PH voters; `60.2%` of Cavite voters) |
-| **Email Confirmation Step** | **Yes** (`/signature/confirm` inbox link; not voter ID) | **No** (`0` inbox/OTP steps; counted immediately on `POST /api/sign.php`) |
-| **Privacy / Terms Governance** | Has `/privacy` & `/terms`, but `/terms` states collection is closed/draft; organizer `"DPM"`, `newsph2000@gmail.com` | **No** Privacy, Terms, or About pages; non-recording `"I Agree"` button; `juanlunacebu@gmail.com` |
-| **Origin CSP & HSTS Headers** | **Present** (`Content-Security-Policy` + `Strict-Transport-Security`) | **Missing** on origin `/` and `/api/counter.php` responses |
+| Technical Dimension | `convictsaranow.com` (`12:25Z`) | `impeachsaraduterte.com` (`14:18Z`) | `tapangatmalasakit.org` (`14:52Z`) |
+|---|---|---|---|
+| **Domain Age & Registrar** | `2026-12-11` (3 days) · GoDaddy / Proxy | `2026-05-10` (~7 mos) · GoDaddy / Proxy | `2026-12-10` (4 days) · Cloudflare / Redacted |
+| **Hosting & Stack** | Next.js App Router on Vercel | PHP `8.3.37` / LiteSpeed + Cloudflare Gate | Cloudflare SPA/Worker + Supabase |
+| **Displayed Headline Total** | `24,902,994` (`"Total Verified Signatures"`) | `18,063,530` (`"Total Verified Signatures"`, `36.13×` goal) | `311,389` (`"petitions sent"` = `mailto:` opens) |
+| **Hardcoded Client Offsets** | **Yes** (`24,893,556` in JS; `1,497` gap) | **No** (`83` API provinces sum to total) | **No** (live Supabase RPCs; `#s-how` disclosed) |
+| **Counter Auditability** | `7,941` online confirmations (`0.0319%`); `99.97%` baseline | Opaque API aggregates (`60.15%` of Cavite voters) | Discloses `"We cannot see the Send button"`; `record_actions` lacks Turnstile |
+| **Email Confirmation / Delivery** | Inbox link (`/signature/confirm`) | **None** (`0` inbox checks; instant count) | Sent from user's own `mailto:` app (`4/24` senators `email: null`) |
+| **Privacy / Terms Governance** | Has `/terms`, but says `"closed draft"`; `"DPM"` / Gmail | **None**; non-recording `"I Agree"`; Gmail contact | Zero-PII default (`optin: false`), `#s-privacy` + `#leaveForm`; `/privacy` `404`, no DPO/email |
+| **Security & DNS Hardening** | CSP + HSTS; unsigned DNSSEC; no MX/SPF | **Missing** origin CSP & HSTS; DMARC `p=none`; unsigned DNSSEC | **DNSSEC signed**, DMARC `p=reject`, hash-pinned CSP; **plaintext `http://` returns `200`** |
 
 ---
 
@@ -289,11 +289,14 @@ Full third-party minified JavaScript files are **not** redistributed in this rep
 
 - [`scripts/verify.py`](scripts/verify.py) — Zero-dependency Python 3 read-only verification tool (`--json`, `--save <dir>`) for `convictsaranow.com`.
 - [`scripts/verify_impeach.py`](scripts/verify_impeach.py) — Zero-dependency Python 3 read-only verifier (passive RDAP/HTTP + `--har` offline audit) for `impeachsaraduterte.com`.
+- [`scripts/verify_tapang.py`](scripts/verify_tapang.py) — Zero-dependency Python 3 read-only verifier for `tapangatmalasakit.org`.
 - [`IMPEACHSARADUTERTE.md`](IMPEACHSARADUTERTE.md) — Full technical diagnostics report for `impeachsaraduterte.com` (`evidence/impeachsaraduterte/2026-12-14/`).
+- [`TAPANGATMALASAKIT.md`](TAPANGATMALASAKIT.md) — Full technical diagnostics report for `tapangatmalasakit.org` (`evidence/tapangatmalasakit/2026-12-14/`).
 - [`assets/counter-composition.svg`](assets/counter-composition.svg) — Proportional breakdown chart (`24.895M` organizer-reported baseline vs. `7,941` API-reported email-confirmed online registrations).
 - [`assets/regional-breakdown.svg`](assets/regional-breakdown.svg) — Regional card comparison chart (hardcoded offsets vs. `/api/public/stats`).
 - [`assets/impeach-scale-comparison.svg`](assets/impeach-scale-comparison.svg) — Demographic scale chart for `impeachsaraduterte.com` vs. COMELEC May 2025 registered voters.
-- [`docs/`](docs/) — Self-contained two-tab GitHub Pages web explainer (`index.html`, `impeachsaraduterte/index.html`, `styles.css`, `app.js`, `og-card.png`, `assets/`).
+- [`assets/tapang-metrics-breakdown.svg`](assets/tapang-metrics-breakdown.svg) — Public metrics & geographic placement breakdown chart for `tapangatmalasakit.org`.
+- [`docs/`](docs/) — Self-contained three-tab GitHub Pages web explainer (`index.html`, `impeachsaraduterte/index.html`, `tapangatmalasakit/index.html`, `styles.css`, `app.js`, OG cards, `assets/`).
 - [`evidence/2026-12-14/`](evidence/2026-12-14/):
   - [`verification-output.json`](evidence/2026-12-14/verification-output.json) — Complete structured verification output from `verify.py`.
   - [`api-stats.json`](evidence/2026-12-14/api-stats.json) — Raw response from `GET /api/public/stats`.

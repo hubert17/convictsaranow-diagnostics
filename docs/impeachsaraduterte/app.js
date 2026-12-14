@@ -106,19 +106,20 @@
       scopeBounds4:
         "It is not a penetration test or audit of the site's private backend servers.",
 
-      cmpHeading: "Side-by-Side With convictsaranow.com",
-      cmpIntroBefore:
-        'Both sites claim tens of millions of "Total Verified Signatures" without public audit records, but their technical implementations differ sharply. See the full ',
-      cmpIntroLink: "convictsaranow.com tab",
-      cmpIntroAfter: " for its complete breakdown.",
+      cmpHeading: "Side-by-Side Comparison (All 3 Sites)",
+      cmpIntroBefore: "Compare all three campaign sites inspected on Dec 14, 2026: ",
+      cmpIntroLink: "convictsaranow.com",
+      cmpIntroMid: " and ",
+      cmpIntroLink2: "tapangatmalasakit.org",
+      cmpIntroAfter: ".",
       cmpCaption: "Factual comparison from Dec 14, 2026 read-only inspections",
       cmpColAspect: "Aspect",
       cmpRowAge: "Domain Registered",
       cmpRowTotal: "Claimed Headline Total",
       cmpRowOffsets: "Client-Side Offsets",
-      cmpRowEmail: "Email Confirmation Step",
+      cmpRowEmail: "Email Confirmation / Delivery",
       cmpRowPrivacy: "Privacy / Terms Pages",
-      cmpRowContact: "Privacy Contact",
+      cmpRowContact: "Privacy Contact / Org",
 
       checkHeading: "Check It Yourself (No Coding Needed)",
       checkIntro:
@@ -255,19 +256,20 @@
       scopeBounds4:
         "Hindi ito penetration test o audit ng private backend servers ng site.",
 
-      cmpHeading: "Kapag pinagtabi sa convictsaranow.com",
-      cmpIntroBefore:
-        'Parehong nagke-claim ng milyon-milyong "Total Verified Signatures" nang walang public audit records, pero magkaiba ang technical setup nila. Tingnan ang ',
-      cmpIntroLink: "convictsaranow.com tab",
-      cmpIntroAfter: " para sa kumpletong breakdown.",
+      cmpHeading: "Kapag pinagtabi ang tatlong sites",
+      cmpIntroBefore: "Tingnan din ang dalawa pang site na chineck noong Dec 14, 2026: ",
+      cmpIntroLink: "convictsaranow.com",
+      cmpIntroMid: " at ",
+      cmpIntroLink2: "tapangatmalasakit.org",
+      cmpIntroAfter: ".",
       cmpCaption: "Factual comparison mula sa Dec 14, 2026 read-only inspections",
       cmpColAspect: "Detalye",
       cmpRowAge: "Kailan Ni-register",
       cmpRowTotal: "Claim na Total",
       cmpRowOffsets: "Hardcoded sa JS?",
-      cmpRowEmail: "May Email Confirmation?",
+      cmpRowEmail: "Email Confirmation / Delivery",
       cmpRowPrivacy: "Privacy / Terms Pages",
-      cmpRowContact: "Privacy Contact",
+      cmpRowContact: "Privacy Contact / Org",
 
       checkHeading: "I-check Mismo (Walang Coding)",
       checkIntro:
@@ -354,7 +356,12 @@
 
     for (const tab of tabLinks) {
       const target = tab.getAttribute("data-tab-link");
-      const base = target === "convict" ? "../" : "./";
+      const base =
+        target === "convict"
+          ? "../"
+          : target === "tapang"
+            ? "../tapangatmalasakit/"
+            : "./";
       tab.href = next === "taglish" ? `${base}?lang=taglish` : base;
     }
 
