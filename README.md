@@ -171,6 +171,24 @@ let r = {
 - **DOM & API naming**: On `/petition` (`09ie_mxdqfrgj.js`, module `40486`), the container uses `id="reported-hand-count"` and displays `"TOTAL REPORTED SIGNUPS"`, while the API endpoint is `/api/public/reported-signup-total`.
 - A petition can legitimately combine offline tallies with online registrations if methodology and categories are clearly disclosed. Here, however, the default English homepage (`/`), surfaces both `tally` and `combined` as **`Total Verified Signatures`** alongside a green **`Live Count`** badge, with no inline disclosure explaining that `99.9681%` is an organizer-reported baseline without publicly verifiable records.
 
+#### 1.5 Independent Corroboration & Redeploy Timeline (5:53 PM → 7:46 PM → 8:25 PM PHT)
+
+Comparing an earlier independent snapshot published by **Art Samaniego Jr.** (following **Japz Divino**'s lead) at **December 14, 2026, 5:53 PM PHT** against our archived **8:25 PM PHT** (`12:25:20Z`) capture demonstrates how the displayed regional totals increased between the two times:
+
+1. **5:53 PM PHT (Independent Snapshot):** Publicly reported the identical `confirmed` anchor constants (`3,790` / `646` / `269` / `976` = `5,681`), `6,749` API email confirmations (`4,532` / `760` / `335` / `1,122`), and hardcoded regional `total` constants summing to `22,844,893`.
+2. **7:46:49 PM PHT (`11:46:49 GMT`):** Static asset response headers archived in [`evidence/2026-12-14/http-headers.txt`](evidence/2026-12-14/http-headers.txt) record `last-modified: Mon, 14 Dec 2026 11:46:49 GMT` on Vercel.
+3. **8:25 PM PHT (Archived Snapshot):** API email confirmations grew by `+1,192` (`6,749` → `7,941`), while the hardcoded regional `total` constants in the redeployed client bundle jumped by **`+2,054,344`** (`22,844,893` → `24,899,237`)—including `+904,265` in Mindanao alone, where API email confirmations rose by `+60`—while the `confirmed` anchor (`5,681`) remained unchanged:
+
+| Region | Hardcoded `confirmed` Anchor | Hardcoded `total` (`5:53 PM PHT`) | Hardcoded `total` (`8:25 PM PHT`) | Hardcoded Jump (+2.5 hrs) | API Email Confirmations (`5:53 PM` → `8:25 PM`) |
+|---|---:|---:|---:|---:|---:|
+| **Luzon** | `3,790` (unchanged) | `13,958,952` | `14,774,587` | **`+815,635`** | `4,532` → `5,358` (`+826`) |
+| **Visayas** | `646` (unchanged) | `5,711,224` | `6,034,585` | **`+323,361`** | `760` → `907` (`+147`) |
+| **Mindanao** | `269` (unchanged) | `2,537,991` | `3,442,256` | **`+904,265`** | `335` → `395` (`+60`) |
+| **Overseas** | `976` (unchanged) | `636,726` | `647,809` | **`+11,083`** | `1,122` → `1,281` (`+159`) |
+| **Total** | **`5,681` (unchanged)** | **`22,844,893`** | **`24,899,237`** | **`+2,054,344`** | **`6,749` → `7,941` (`+1,192`)** |
+
+This establishes that the `+2,054,344` increase came from updated hardcoded constants in a new frontend deployment rather than organic growth in `/api/public/stats` (`+1,192`), without making claims about off-platform provenance or operator intent.
+
 ---
 
 ### Pillar 2: Infrastructure, Stack & Security Posture (Read-Only Observations)
