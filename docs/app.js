@@ -286,6 +286,7 @@
   let currentLang = "en";
 
   const langButtons = Array.from(document.querySelectorAll("[data-lang-btn]"));
+  const tabLinks = Array.from(document.querySelectorAll("[data-tab-link]"));
   const i18nNodes = Array.from(document.querySelectorAll("[data-i18n]"));
   const fbLink = document.getElementById("share-fb");
   const xLink = document.getElementById("share-x");
@@ -332,6 +333,12 @@
     }
 
     updateShareLinks(next);
+
+    for (const tab of tabLinks) {
+      const target = tab.getAttribute("data-tab-link");
+      const base = target === "impeach" ? "impeachsaraduterte/" : "./";
+      tab.href = next === "taglish" ? `${base}?lang=taglish` : base;
+    }
 
     if (statusEl) {
       statusEl.textContent = "";

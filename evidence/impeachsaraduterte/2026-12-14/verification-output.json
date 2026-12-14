@@ -1,0 +1,277 @@
+{
+  "checkedAtUtc": "2026-12-14T14:24:42Z",
+  "target": "https://impeachsaraduterte.com",
+  "methodology": "Passive read-only RDAP and non-bypassed HTTP GET checks, plus optional offline analysis of a sanitized user-captured browser HAR.",
+  "livePassiveChecks": {
+    "rdap": {
+      "skipped": false,
+      "url": "https://rdap.godaddy.com/v1/domain/impeachsaraduterte.com",
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "parsed": {
+        "domain": "impeachsaraduterte.com",
+        "handle": "3097739522_DOMAIN_COM-VRSN",
+        "registrationDate": "2026-05-10T12:15:45Z",
+        "expirationDate": "2027-05-10T12:15:45Z",
+        "lastChangedDate": "2026-05-10T12:15:45Z",
+        "registrar": "GoDaddy.com, LLC",
+        "registrantOrg": "Domains By Proxy, LLC",
+        "nameservers": [
+          "dora.ns.cloudflare.com",
+          "tim.ns.cloudflare.com"
+        ],
+        "dnssecSigned": false
+      }
+    },
+    "homepageNonBrowserGet": {
+      "skipped": false,
+      "url": "https://impeachsaraduterte.com/",
+      "status": 403,
+      "ok": false,
+      "cfMitigated": "challenge",
+      "server": "cloudflare",
+      "error": "HTTP 403: Forbidden"
+    }
+  },
+  "harAudit": {
+    "capturedAtHarUtc": "2026-12-14T14:18:45.333Z",
+    "homepage": {
+      "url": "https://impeachsaraduterte.com/",
+      "bytes": 37206,
+      "sha256": "afa46b831527dcce2592848a81c048ec82dce11cd9b391e57eab1d00cb53e0b1",
+      "headers": [
+        {
+          "name": "cache-control",
+          "value": "no-cache, must-revalidate"
+        },
+        {
+          "name": "cf-cache-status",
+          "value": "DYNAMIC"
+        },
+        {
+          "name": "cf-ray",
+          "value": "a69dd6f17f7a454d-CGY"
+        },
+        {
+          "name": "content-encoding",
+          "value": "zstd"
+        },
+        {
+          "name": "content-type",
+          "value": "text/html; charset=UTF-8"
+        },
+        {
+          "name": "date",
+          "value": "Mon, 14 Dec 2026 14:18:45 GMT"
+        },
+        {
+          "name": "nel",
+          "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        },
+        {
+          "name": "permissions-policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "name": "referrer-policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "name": "report-to",
+          "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=1kdvEW4DmOFNeLDUkGVOs6sS3yYalg2Y8WH%2Fmq5iRfaj4BXxObHaKjC33gHQEtndGlyi8tgPTI4yhRpgqz7c40at55eZgpsn4umwWRDOADw3LvLt3W%2B%2BlZaEm0CtesxpTBPxkwagh713\"}]}"
+        },
+        {
+          "name": "server",
+          "value": "cloudflare"
+        },
+        {
+          "name": "vary",
+          "value": "Accept-Encoding"
+        },
+        {
+          "name": "x-content-type-options",
+          "value": "nosniff"
+        },
+        {
+          "name": "x-frame-options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "name": "x-powered-by",
+          "value": "PHP/8.3.37"
+        },
+        {
+          "name": "x-turbo-charged-by",
+          "value": "LiteSpeed"
+        }
+      ],
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-powered-by": "PHP/8.3.37",
+        "x-turbo-charged-by": "LiteSpeed",
+        "server": "cloudflare",
+        "cache-control": "no-cache, must-revalidate"
+      }
+    },
+    "counterApi": {
+      "url": "https://impeachsaraduterte.com/api/counter.php?t=1797257925990",
+      "bytes": 1718,
+      "sha256": "da7c24918eb51225a9c52d7dfecb1d8e1efde6c572954405240339d3b3151c23",
+      "headers": [
+        {
+          "name": "cache-control",
+          "value": "no-store, no-cache, must-revalidate, max-age=0"
+        },
+        {
+          "name": "cf-cache-status",
+          "value": "DYNAMIC"
+        },
+        {
+          "name": "cf-ray",
+          "value": "a69dd6f59afe454d-CGY"
+        },
+        {
+          "name": "content-encoding",
+          "value": "zstd"
+        },
+        {
+          "name": "content-type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "name": "date",
+          "value": "Mon, 14 Dec 2026 14:18:46 GMT"
+        },
+        {
+          "name": "nel",
+          "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        },
+        {
+          "name": "permissions-policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "name": "pragma",
+          "value": "no-cache"
+        },
+        {
+          "name": "referrer-policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "name": "report-to",
+          "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=aKpLHup%2FrMfG4Is4dDm6Nu6%2BpteWLK%2Fp1%2BJTUmmn%2FNnuF5eAg7Omoy0WF%2B3%2BtxZljOfCJyDLMYa2LTJ9GQcxkutuiaR0SVLiNxwXuxhLWbHXzQTaMwLf8OGfkbgBlRNz3z960kfEwxUJ\"}]}"
+        },
+        {
+          "name": "server",
+          "value": "cloudflare"
+        },
+        {
+          "name": "x-content-type-options",
+          "value": "nosniff"
+        },
+        {
+          "name": "x-frame-options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "name": "x-powered-by",
+          "value": "PHP/8.3.37"
+        },
+        {
+          "name": "x-turbo-charged-by",
+          "value": "LiteSpeed"
+        }
+      ],
+      "securityHeaders": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-powered-by": "PHP/8.3.37",
+        "x-turbo-charged-by": "LiteSpeed",
+        "server": "cloudflare",
+        "cache-control": "no-store, no-cache, must-revalidate, max-age=0"
+      },
+      "claimedCount": 18063530,
+      "updatedAt": 1797257925,
+      "provinceCount": 83,
+      "provinceSum": 18063530,
+      "countMinusProvinceSum": 0,
+      "zeroCountProvinces": [],
+      "minProvince": {
+        "name": "Batanes",
+        "count": 8002
+      },
+      "maxProvince": {
+        "name": "Metro Manila",
+        "count": 3930103
+      },
+      "goal": 500000,
+      "goalMultiple": 36.13
+    },
+    "signingAndVerification": {
+      "signEndpoint": "/api/sign.php",
+      "counterEndpoint": "/api/counter.php",
+      "pollIntervalMs": 300000,
+      "minFormSeconds": 3,
+      "turnstileSitekey": "0x4AAAAAADNHUfHcpNnE3dxY",
+      "signPayloadSource": "email:emailValue,province:provinceValue,turnstileToken:turnstileToken,clientTimestamp:new Date().toISOString()",
+      "sendsDigitalFingerprintField": false,
+      "sendsConsentField": false,
+      "clientEmailConfirmationFlowFound": false,
+      "immediateCountConfirmationMessage": true,
+      "clientDedupeStorageKey": "sara_impeachment_signature_signed_v1",
+      "clientDedupeCookieKey": "sara_impeachment_signed",
+      "hasOverseasOption": false
+    },
+    "privacyGovernance": {
+      "decodedCfEmails": [
+        "juanlunacebu@gmail.com"
+      ],
+      "plaintextEmailsExposedInInlineScript": [
+        "juanlunacebu@gmail.com"
+      ],
+      "agreeButtonHandler": "if (!window.__cfRLUnblockHandlers) return false; document.getElementById('privacyNotice').style.display='none';",
+      "hasPrivacyTermsOrAboutLinks": false
+    },
+    "demographicScaleContext": {
+      "Total Philippines": {
+        "claimedSignatures": 18063530,
+        "comelec2025RegisteredVoters": 68431965,
+        "pctOfRegisteredVoters": 26.4,
+        "psa2024Population": 112729484,
+        "pctOfTotalPopulation": 16.02
+      },
+      "Cavite": {
+        "claimedSignatures": 1472107,
+        "comelec2025RegisteredVoters": 2447362,
+        "pctOfRegisteredVoters": 60.15,
+        "psa2024Population": 4573884,
+        "pctOfTotalPopulation": 32.19
+      },
+      "Batanes": {
+        "claimedSignatures": 8002,
+        "comelec2025RegisteredVoters": 13655,
+        "pctOfRegisteredVoters": 58.6,
+        "psa2024Population": 18937,
+        "pctOfTotalPopulation": 42.26
+      },
+      "Metro Manila": {
+        "claimedSignatures": 3930103,
+        "comelec2025RegisteredVoters": 7563520,
+        "pctOfRegisteredVoters": 51.96,
+        "psa2024Population": 14001751,
+        "pctOfTotalPopulation": 28.07
+      }
+    }
+  }
+}

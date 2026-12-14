@@ -7,6 +7,8 @@
 - **Reproducible Verifier:** [`scripts/verify.py`](scripts/verify.py) (zero third-party dependencies, Python 3 stdlib, strictly read-only)
 - **Archived Evidence:** [`evidence/2026-12-14/`](evidence/2026-12-14/) (raw API responses, headers, DNS/RDAP, `/terms` snapshot, JS excerpts, SHA-256 checksums)
 
+> **Diagnostics Index:** [`convictsaranow.com` Report](README.md) · [`impeachsaraduterte.com` Report](IMPEACHSARADUTERTE.md) · **Public Explainer Tabs:** [`convictsaranow.com`](https://hubert17.github.io/convictsaranow-diagnostics/) | [`impeachsaraduterte.com`](https://hubert17.github.io/convictsaranow-diagnostics/impeachsaraduterte/)
+
 ---
 
 ## Plain-Language Summary (For Everyday Readers)
@@ -247,6 +249,23 @@ Inspecting `25c8mg0dgnhaj.js` (modules `66807`, `89972`) and `2l30_gk3ujz_y.js` 
 
 ---
 
+## Side-by-Side Comparison: `convictsaranow.com` vs. `impeachsaraduterte.com`
+
+Both sites were inspected on December 14, 2026 using strictly read-only methods (see [`IMPEACHSARADUTERTE.md`](IMPEACHSARADUTERTE.md) for full primary evidence on `impeachsaraduterte.com`):
+
+| Technical Dimension | `convictsaranow.com` (`12:25Z` / `20:25 PHT`) | `impeachsaraduterte.com` (`14:18Z` / `22:18 PHT`) |
+|---|---|---|
+| **Domain Registered / Proxy** | `2026-12-11` (3 days old) · GoDaddy / Domains By Proxy | `2026-05-10` (~7 months old) · GoDaddy / Domains By Proxy |
+| **Hosting & Web Stack** | Next.js App Router on Vercel | PHP `8.3.37` / LiteSpeed behind Cloudflare Challenge |
+| **Displayed Headline Total** | `24,902,994` (`"Total Verified Signatures"` in EN) | `18,063,530` (`"Total Verified Signatures"`, `36.13×` `500K` goal) |
+| **Hardcoded Client-Side Offsets** | **Yes** (`24,893,556` fixed offsets in client JS; `1,497` gap vs. headline) | **No** (`83` provinces in `/api/counter.php` sum to `18,063,530`, `0` gap) |
+| **Public Auditability of Counter** | `/api/public/stats` shows **`7,941`** online confirmations (`0.0319%`); `99.97%` unverified baseline | `/api/counter.php` exposes opaque aggregates only (`26.4%` of PH voters; `60.2%` of Cavite voters) |
+| **Email Confirmation Step** | **Yes** (`/signature/confirm` inbox link; not voter ID) | **No** (`0` inbox/OTP steps; counted immediately on `POST /api/sign.php`) |
+| **Privacy / Terms Governance** | Has `/privacy` & `/terms`, but `/terms` states collection is closed/draft; organizer `"DPM"`, `newsph2000@gmail.com` | **No** Privacy, Terms, or About pages; non-recording `"I Agree"` button; `juanlunacebu@gmail.com` |
+| **Origin CSP & HSTS Headers** | **Present** (`Content-Security-Policy` + `Strict-Transport-Security`) | **Missing** on origin `/` and `/api/counter.php` responses |
+
+---
+
 ## Methodology, Scope & Ethics Notice
 
 All findings in this repository were obtained using **100% passive, read-only inspection** of publicly accessible resources:
@@ -268,10 +287,13 @@ Full third-party minified JavaScript files are **not** redistributed in this rep
 
 ## Repository Contents & Evidence Archive Index
 
-- [`scripts/verify.py`](scripts/verify.py) — Zero-dependency Python 3 read-only verification tool (`--json`, `--save <dir>`).
+- [`scripts/verify.py`](scripts/verify.py) — Zero-dependency Python 3 read-only verification tool (`--json`, `--save <dir>`) for `convictsaranow.com`.
+- [`scripts/verify_impeach.py`](scripts/verify_impeach.py) — Zero-dependency Python 3 read-only verifier (passive RDAP/HTTP + `--har` offline audit) for `impeachsaraduterte.com`.
+- [`IMPEACHSARADUTERTE.md`](IMPEACHSARADUTERTE.md) — Full technical diagnostics report for `impeachsaraduterte.com` (`evidence/impeachsaraduterte/2026-12-14/`).
 - [`assets/counter-composition.svg`](assets/counter-composition.svg) — Proportional breakdown chart (`24.895M` organizer-reported baseline vs. `7,941` API-reported email-confirmed online registrations).
 - [`assets/regional-breakdown.svg`](assets/regional-breakdown.svg) — Regional card comparison chart (hardcoded offsets vs. `/api/public/stats`).
-- [`docs/`](docs/) — Self-contained GitHub Pages web explainer (`index.html`, `styles.css`, `app.js`, `og-card.png`, `assets/`).
+- [`assets/impeach-scale-comparison.svg`](assets/impeach-scale-comparison.svg) — Demographic scale chart for `impeachsaraduterte.com` vs. COMELEC May 2025 registered voters.
+- [`docs/`](docs/) — Self-contained two-tab GitHub Pages web explainer (`index.html`, `impeachsaraduterte/index.html`, `styles.css`, `app.js`, `og-card.png`, `assets/`).
 - [`evidence/2026-12-14/`](evidence/2026-12-14/):
   - [`verification-output.json`](evidence/2026-12-14/verification-output.json) — Complete structured verification output from `verify.py`.
   - [`api-stats.json`](evidence/2026-12-14/api-stats.json) — Raw response from `GET /api/public/stats`.
