@@ -1,0 +1,218 @@
+{
+  "capturedAtUtc": "2026-12-14T12:25:20Z",
+  "target": "https://convictsaranow.com",
+  "methodology": "Passive read-only HTTP GET checks on public endpoints, pages, and static JS chunks.",
+  "endpoints": {
+    "/api/public/stats": {
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "data": {
+        "counts": {
+          "LUZON": 5358,
+          "VISAYAS": 907,
+          "MINDANAO": 395,
+          "OVERSEAS": 1281
+        },
+        "updatedAt": "2026-12-14T12:25:06.061+00:00",
+        "provinceCounts": null
+      }
+    },
+    "/api/public/reported-signup-total": {
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "data": {
+        "total": 24902994
+      }
+    },
+    "/api/public/settings": {
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "data": {
+        "status": "open",
+        "signingConfigured": true,
+        "launchReady": true,
+        "consentText": "I confirm that I have read and understood the petition and am voluntarily submitting my signature.\n\nI expressly consent to the collection, processing and secure storage of my personal information by the identified petition organizer for the purposes of recording my participation, verifying my email address, preventing duplicate submissions and submitting the petition to its designated recipient.\n\nI understand that my participation may reveal my political views. My personal information will not be publicly displayed, sold or used for unrelated marketing or political profiling.\n\nI acknowledge that I have read the Privacy Policy and understand my rights to access, correct and request the deletion of my personal information or withdraw my consent, subject to applicable law.",
+        "consentVersion": "2026-12-12-v1",
+        "eligibilityText": null
+      }
+    },
+    "/api/public/content": {
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "data": {
+        "published": {
+          "en": {
+            "privacyNotice": "Created by: DPM\n\nData Privacy Notice\n\nIn accordance with Republic Act No. 10173, otherwise known as the Data Privacy Act of 2012, the petition organizer is committed to protecting the privacy and security of all participants.\n\nInformation collected\n\nWe collect your full name, email address, optional geographic information, consent records and verification status.\n\nPurpose of collection\n\nYour information is processed exclusively for petition participation, email verification, duplicate prevention, and authorized submission of the petition records to the designated recipient.\n\nData security\n\nPersonal information is stored in a secured database with restricted access. Only authorized personnel and necessary service providers may process the information for the declared purposes.\n\nData sharing\n\nThe organizer will submit authorized petition records to the Senate of the Philippines by postal mail. Identifiable petition records will only be disclosed to the designated recipient as described in this Privacy Policy and authorized by your consent, or where disclosure is required by law.\n\nData retention\n\nVerified personal information will be retained until the conclusion of the petition and for an additional 90 days, unless a longer retention period is legally required.\n\nYour rights\n\nYou may request access, correction, deletion or withdrawal of your personal information, subject to applicable legal requirements. Withdrawal cannot necessarily reverse disclosures that have already lawfully occurred. You may also lodge a complaint with the National Privacy Commission.\n\nPrivacy contact\n\nOrganizer: DPM\n\nDesignated Privacy Representative: Spears Media\n\nPrivacy Contact Email: newsph2000@gmail.com\n\nDesignated Petition Recipient: Senate of the Philippines\n\nFor inquiries regarding data privacy, correction of personal information, withdrawal of consent or deletion requests, please contact our designated privacy representative at newsph2000@gmail.com."
+          }
+        },
+        "image": null
+      }
+    },
+    "/": {
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "ssrInitialTotal": 24902995
+    },
+    "/terms": {
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "matchedDraftPhrases": [
+        "petition is currently closed",
+        "draft does not authorize signature collection",
+        "remains in draft",
+        "Draft terms awaiting organizer and legal review"
+      ]
+    }
+  },
+  "analysis": {
+    "reportedSignupTotal": 24902994,
+    "liveConfirmedOnlineSum": 7941,
+    "liveConfirmedByRegion": {
+      "LUZON": 5358,
+      "VISAYAS": 907,
+      "MINDANAO": 395,
+      "OVERSEAS": 1281
+    },
+    "statsUpdatedAt": "2026-12-14T12:25:06.061+00:00",
+    "impliedStaticBaseline": 24895053,
+    "onlineSharePercent": 0.031888,
+    "regionalConstantsAnalysis": {
+      "sourceChunk": "/_next/static/immutable/chunks/1qeud3r8ch41g.js",
+      "hardcodedTotalSum": 24899237,
+      "hardcodedConfirmedSnapshotSum": 5681,
+      "hardcodedOffsetSum": 24893556,
+      "displayedRegionalSum": 24901497,
+      "headlineMinusRegionalGap": 1497,
+      "regions": {
+        "LUZON": {
+          "hardcoded_total": 14774587,
+          "hardcoded_confirmed_snapshot": 3790,
+          "hardcoded_offset": 14770797,
+          "live_confirmed": 5358,
+          "displayed_regional_value": 14776155
+        },
+        "VISAYAS": {
+          "hardcoded_total": 6034585,
+          "hardcoded_confirmed_snapshot": 646,
+          "hardcoded_offset": 6033939,
+          "live_confirmed": 907,
+          "displayed_regional_value": 6034846
+        },
+        "MINDANAO": {
+          "hardcoded_total": 3442256,
+          "hardcoded_confirmed_snapshot": 269,
+          "hardcoded_offset": 3441987,
+          "live_confirmed": 395,
+          "displayed_regional_value": 3442382
+        },
+        "OVERSEAS": {
+          "hardcoded_total": 647809,
+          "hardcoded_confirmed_snapshot": 976,
+          "hardcoded_offset": 646833,
+          "live_confirmed": 1281,
+          "displayed_regional_value": 648114
+        }
+      }
+    },
+    "labelMismatch": {
+      "sourceChunk": "/_next/static/immutable/chunks/1qeud3r8ch41g.js",
+      "labels": {
+        "en_combined": "Total Verified Signatures",
+        "tl_tally": "Manu-manong bilang na iniulat ng tagapag-organisa",
+        "tl_combined": "Tala ng tagapag-organisa + mga nagpatala online"
+      }
+    },
+    "governanceContradiction": {
+      "settingsStatus": "open",
+      "launchReady": true,
+      "signingConfigured": true,
+      "consentVersion": "2026-12-12-v1",
+      "termsDraftPhrasesFound": [
+        "petition is currently closed",
+        "draft does not authorize signature collection",
+        "remains in draft",
+        "Draft terms awaiting organizer and legal review"
+      ]
+    }
+  },
+  "chunks": [
+    {
+      "path": "/_next/static/immutable/chunks/00xondt6zljrv.js",
+      "url": "https://convictsaranow.com/_next/static/immutable/chunks/00xondt6zljrv.js",
+      "status": 200,
+      "bytes": 228852,
+      "sha256": "76f8e55909e13ae8e5e8f98f82bb18f728722f7e9d0e910a36628b0b0885fafa",
+      "error": null
+    },
+    {
+      "path": "/_next/static/immutable/chunks/076-ih53vwh1i.js",
+      "url": "https://convictsaranow.com/_next/static/immutable/chunks/076-ih53vwh1i.js",
+      "status": 200,
+      "bytes": 6519,
+      "sha256": "383d11cca8e1d9e11e0cd95aa472c9cc3662e90326e3cffa475e29a55504f6db",
+      "error": null
+    },
+    {
+      "path": "/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+      "url": "https://convictsaranow.com/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+      "status": 200,
+      "bytes": 112594,
+      "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+      "error": null
+    },
+    {
+      "path": "/_next/static/immutable/chunks/1qeud3r8ch41g.js",
+      "url": "https://convictsaranow.com/_next/static/immutable/chunks/1qeud3r8ch41g.js",
+      "status": 200,
+      "bytes": 10071,
+      "sha256": "084a5f94cd47acb605a19f2cf3c5c2dd4e9ad2c9ed1726c76bff061854b2552b",
+      "error": null
+    },
+    {
+      "path": "/_next/static/immutable/chunks/27-3e4_czgpfj.js",
+      "url": "https://convictsaranow.com/_next/static/immutable/chunks/27-3e4_czgpfj.js",
+      "status": 200,
+      "bytes": 166498,
+      "sha256": "e36d610903a73c423daf67f051de1e47dff9444386a4e6ad09e871169ca49ad1",
+      "error": null
+    },
+    {
+      "path": "/_next/static/immutable/chunks/2b4htt0ce6wez.js",
+      "url": "https://convictsaranow.com/_next/static/immutable/chunks/2b4htt0ce6wez.js",
+      "status": 200,
+      "bytes": 30969,
+      "sha256": "f8df4db29657322ebc47e53a7e201013894fa0017fbd3d1081d14658bfae4030",
+      "error": null
+    },
+    {
+      "path": "/_next/static/immutable/chunks/2l30_gk3ujz_y.js",
+      "url": "https://convictsaranow.com/_next/static/immutable/chunks/2l30_gk3ujz_y.js",
+      "status": 200,
+      "bytes": 16353,
+      "sha256": "3ac1b58b8deba0ccd3b1b3419f6246032270c9ba1c01e252a7a2a516d61114a8",
+      "error": null
+    },
+    {
+      "path": "/_next/static/immutable/chunks/3xylxuz1e2n6_.js",
+      "url": "https://convictsaranow.com/_next/static/immutable/chunks/3xylxuz1e2n6_.js",
+      "status": 200,
+      "bytes": 33166,
+      "sha256": "f0951a3d0ea797fadcb06b961ce06ff1a4ff6333c2bb4dbc960ecbc718c78a45",
+      "error": null
+    },
+    {
+      "path": "/_next/static/immutable/chunks/turbopack-19dr8k-3m82lf.js",
+      "url": "https://convictsaranow.com/_next/static/immutable/chunks/turbopack-19dr8k-3m82lf.js",
+      "status": 200,
+      "bytes": 10548,
+      "sha256": "8425ce667e25694132262149b9a5bee7399eba67843103caf91300c383bf20d1",
+      "error": null
+    }
+  ]
+}

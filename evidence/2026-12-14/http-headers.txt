@@ -1,0 +1,111 @@
+# HTTP Headers & TLS Certificate Snapshot
+# Captured (UTC): 2026-12-14T12:25:25Z
+
+=== GET https://convictsaranow.com/ ===
+HTTP/2 200 
+age: 0
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'self'; object-src 'none'; base-uri 'self'
+content-type: text/html; charset=utf-8
+date: Mon, 14 Dec 2026 12:25:25 GMT
+link: </_next/static/immutable/chunks/0nxiu02jmqpe4.css>; rel=preload; as="style"
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-matched-path: /
+x-vercel-cache: MISS
+x-vercel-id: sin1::iad1::fcwpk-1797251125180-09fd9446aaf2
+
+
+=== GET http://convictsaranow.com/ ===
+HTTP/1.0 308 Permanent Redirect
+Content-Type: text/plain
+Location: https://convictsaranow.com/
+Refresh: 0;url=https://convictsaranow.com/
+server: Vercel
+
+
+=== GET https://www.convictsaranow.com/ ===
+HTTP/2 307 
+cache-control: public, max-age=0, must-revalidate
+content-type: text/plain
+date: Mon, 14 Dec 2026 12:25:25 GMT
+location: https://convictsaranow.com/
+server: Vercel
+strict-transport-security: max-age=63072000
+x-vercel-id: sin1::dvl5k-1797251125973-a8d3e943b42d
+
+
+=== GET https://convictsaranow.com/robots.txt ===
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 2316
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline; filename="robots.txt"
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'self'; object-src 'none'; base-uri 'self'
+content-type: text/plain; charset=utf-8
+date: Mon, 14 Dec 2026 12:25:26 GMT
+etag: "8ade1706e95becf6231e987105d9cf40"
+last-modified: Mon, 14 Dec 2026 11:46:49 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-matched-path: /robots.txt
+x-vercel-cache: HIT
+x-vercel-id: sin1::8zs7z-1797251126161-d8841c3c82ed
+content-length: 280
+
+User-Agent: *
+Allow: /
+Allow: /petition
+Allow: /letter
+Allow: /privacy
+Allow: /terms
+Disallow: /admin
+Disallow: /api
+Disallow: /signature/confirm
+Disallow: /signature/status
+Disallow: /signature/complete
+Disallow: /privacy/request
+
+Sitemap: https://convictsaranow.com/sitemap.xml
+
+=== GET https://convictsaranow.com/about (404 check) ===
+HTTP/2 404 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 3378
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline; filename="404"
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'self'; object-src 'none'; base-uri 'self'
+content-type: text/html; charset=utf-8
+date: Mon, 14 Dec 2026 12:25:26 GMT
+etag: "4a8f4417561592362d31f2e1151bc953"
+last-modified: Mon, 14 Dec 2026 11:29:07 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-matched-path: /404
+x-vercel-cache: HIT
+x-vercel-id: sin1::c9v5q-1797251126357-6d9f03f7a81b
+content-length: 13740
+
+
+=== TLS Certificate (convictsaranow.com:443) ===
+subject=CN=convictsaranow.com
+issuer=C=US, O=Let's Encrypt, CN=YE1
+notBefore=Dec 12 06:23:02 2026 GMT
+notAfter=Mar 12 06:23:01 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:convictsaranow.com

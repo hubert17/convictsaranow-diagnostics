@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>convictsaranow.com — Read-Only Technical Diagnostics &amp; Verification</title>
+  <meta name="description" content="Independent code, public API, security, and data-integrity audit of convictsaranow.com. Inspects the 24.9M displayed total vs. 7,941 live confirmed online database records.">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="convictsaranow.com — Read-Only Technical Diagnostics">
+  <meta property="og:description" content="Displayed total: 24,902,994 vs. live confirmed online DB: 7,941 (0.0319%). Reproducible code, API, and privacy audit with zero-dependency verify.py.">
+  <meta property="og:url" content="https://hubert17.github.io/convictsaranow-diagnostics/">
+  <meta property="og:image" content="https://hubert17.github.io/convictsaranow-diagnostics/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="convictsaranow.com — Read-Only Technical Diagnostics">
+  <meta name="twitter:description" content="Displayed total: 24,902,994 vs. live confirmed online DB: 7,941 (0.0319%). Reproducible audit and verification script.">
+  <meta name="twitter:image" content="https://hubert17.github.io/convictsaranow-diagnostics/og-card.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Read-Only Technical Diagnostics</p>
+      <h1><code>convictsaranow.com</code> — Code, Public API &amp; Data Integrity Audit</h1>
+      <p class="lead">
+        A factual, reproducible inspection of public pages, public JSON APIs, static Next.js client bundles, DNS/RDAP records, and privacy disclosures.
+      </p>
+      <div class="meta-row">
+        <span><strong>Snapshot (UTC):</strong> 2026-12-14T12:25:20Z</span>
+        <span><strong>Method:</strong> 100% passive HTTP GET (zero form submissions)</span>
+      </div>
+      <nav class="top-nav" aria-label="Primary links">
+        <a href="#summary">Plain-Language Summary</a>
+        <a href="#verify">Verify Live</a>
+        <a href="#technical">Technical Breakdown</a>
+        <a href="#governance">Privacy &amp; /terms</a>
+        <a href="https://github.com/hubert17/convictsaranow-diagnostics">GitHub Repository</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Plain-Language Summary (For Everyday Readers)</h2>
+      <p>
+        In English, <code>https://convictsaranow.com/</code> displays a prominent counter labeled
+        <strong>"Total Verified Signatures"</strong> showing nearly <strong>24.9 million</strong> signatures.
+        Inspecting the site's own public database endpoints and public browser JavaScript reveals how that number is constructed:
+      </p>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <p class="kpi-label">Displayed Headline Total (EN)</p>
+          <p class="kpi-value">24,902,994</p>
+          <p class="kpi-sub">From <code>/api/public/reported-signup-total</code></p>
+        </article>
+        <article class="kpi-card danger">
+          <p class="kpi-label">Implied Static / Manual Baseline</p>
+          <p class="kpi-value">24,895,053</p>
+          <p class="kpi-sub"><strong>99.9681%</strong> of displayed total</p>
+        </article>
+        <article class="kpi-card ok">
+          <p class="kpi-label">Live Confirmed Online DB</p>
+          <p class="kpi-value">7,941</p>
+          <p class="kpi-sub"><strong>0.0319%</strong> — from <code>/api/public/stats</code></p>
+        </article>
+      </div>
+
+      <ul>
+        <li><strong>99.97% of the 24.9M number is not from online petition signers.</strong> The live database API reports <strong>7,941</strong> confirmed online signatures across Luzon (5,358), Visayas (907), Mindanao (395), and Overseas (1,281).</li>
+        <li><strong>The site's own Tagalog text contradicts the English label.</strong> In the same JavaScript bundle, English shows <code>"Total Verified Signatures"</code>, while Tagalog shows <code>"Tala ng tagapag-organisa + mga nagpatala online"</code> (<em>"Organizer's tally + online registrants"</em>) and <code>"Manu-manong bilang na iniulat ng tagapag-organisa"</code> (<em>"Manual count reported by the organizer"</em>).</li>
+        <li><strong>The web app itself is cleanly engineered, not malware or a phishing page.</strong> It runs Next.js on Vercel with strong security headers, Cloudflare Turnstile, and zero ad trackers.</li>
+        <li><strong>Governance contradiction on personal data:</strong> Although the signing form is live and open (<code>"status": "open"</code>), the site's own <code>/terms</code> page still states: <em>"The petition is currently closed and this draft does not authorize signature collection."</em></li>
+      </ul>
+
+      <figure>
+        <img src="assets/counter-composition.svg" alt="Chart showing 24,895,053 static baseline (99.9681%) versus 7,941 live confirmed online database records (0.0319%) out of 24,902,994 total.">
+        <figcaption>Proportional split of the headline total captured on 2026-12-14T12:25:20Z.</figcaption>
+      </figure>
+    </section>
+
+    <section id="verify" aria-labelledby="verify-heading">
+      <h2 id="verify-heading">Verify It Yourself in 5 Seconds</h2>
+      <p>
+        You can check the live numbers directly using two read-only <code>curl</code> commands or the zero-dependency Python script in the repository:
+      </p>
+      <pre><code>curl -s https://convictsaranow.com/api/public/reported-signup-total
+curl -s https://convictsaranow.com/api/public/stats
+
+# Or run the full verifier from the repo:
+python3 scripts/verify.py</code></pre>
+    </section>
+
+    <section id="technical" aria-labelledby="technical-heading">
+      <h2 id="technical-heading">Technical Breakdown</h2>
+
+      <h3>1. Hardcoded Client-Side Regional Offsets</h3>
+      <p>
+        In <code>/_next/static/immutable/chunks/1qeud3r8ch41g.js</code> (module <code>36236</code>, SHA-256 <code>084a5f94...552b</code>),
+        each regional card on <code>/petition</code> computes its displayed count using hardcoded constants added to the live database count:
+      </p>
+      <pre><code>c = {
+  LUZON:    { total: 0xe1713b, confirmed: 3790 }, // 0xe1713b = 14,774,587
+  VISAYAS:  { total: 6034585,  confirmed: 646  },
+  MINDANAO: { total: 3442256,  confirmed: 269  },
+  OVERSEAS: { total: 647809,   confirmed: 976  }
+};
+// K(region, liveCount) = d.total + (liveCount ?? d.confirmed) - d.confirmed</code></pre>
+
+      <div tabindex="0" role="region" aria-labelledby="regional-table-caption" class="table-wrapper">
+        <table>
+          <caption id="regional-table-caption">Regional Constant Offsets vs. Live Database Counts (2026-12-14T12:25:20Z)</caption>
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th class="num">Hardcoded <code>total</code></th>
+              <th class="num">Hardcoded <code>confirmed</code></th>
+              <th class="num">Constant Offset</th>
+              <th class="num">Live DB (<code>/api/public/stats</code>)</th>
+              <th class="num">Displayed Card</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Luzon</th>
+              <td class="num" data-label="Hardcoded total">14,774,587</td>
+              <td class="num" data-label="Hardcoded confirmed">3,790</td>
+              <td class="num" data-label="Constant Offset">14,770,797</td>
+              <td class="num" data-label="Live DB">5,358</td>
+              <td class="num" data-label="Displayed Card">14,776,155</td>
+            </tr>
+            <tr>
+              <th>Visayas</th>
+              <td class="num" data-label="Hardcoded total">6,034,585</td>
+              <td class="num" data-label="Hardcoded confirmed">646</td>
+              <td class="num" data-label="Constant Offset">6,033,939</td>
+              <td class="num" data-label="Live DB">907</td>
+              <td class="num" data-label="Displayed Card">6,034,846</td>
+            </tr>
+            <tr>
+              <th>Mindanao</th>
+              <td class="num" data-label="Hardcoded total">3,442,256</td>
+              <td class="num" data-label="Hardcoded confirmed">269</td>
+              <td class="num" data-label="Constant Offset">3,441,987</td>
+              <td class="num" data-label="Live DB">395</td>
+              <td class="num" data-label="Displayed Card">3,442,382</td>
+            </tr>
+            <tr>
+              <th>Overseas</th>
+              <td class="num" data-label="Hardcoded total">647,809</td>
+              <td class="num" data-label="Hardcoded confirmed">976</td>
+              <td class="num" data-label="Constant Offset">646,833</td>
+              <td class="num" data-label="Live DB">1,281</td>
+              <td class="num" data-label="Displayed Card">648,114</td>
+            </tr>
+            <tr>
+              <th>Sum</th>
+              <td class="num" data-label="Hardcoded total"><strong>24,899,237</strong></td>
+              <td class="num" data-label="Hardcoded confirmed"><strong>5,681</strong></td>
+              <td class="num" data-label="Constant Offset"><strong>24,893,556</strong></td>
+              <td class="num" data-label="Live DB"><strong>7,941</strong></td>
+              <td class="num" data-label="Displayed Card"><strong>24,901,497</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        In addition, the displayed regional sum (<code>24,901,497</code>) falls short of the headline total right above it
+        (<code>24,902,994</code>) by <strong>1,497</strong> (up from 1,390 fourteen minutes earlier at 12:11 UTC), showing that the server-side baseline and client-side regional constants are not reconciled.
+      </p>
+
+      <figure>
+        <img src="assets/regional-breakdown.svg" alt="Bar chart comparing hardcoded regional JS offsets totaling 24,893,556 against live confirmed online database counts totaling 7,941.">
+        <figcaption>Regional allocation cards on <code>/petition</code> combine static client-side offsets with live database counts.</figcaption>
+      </figure>
+
+      <h3>2. Infrastructure &amp; Security Posture</h3>
+      <div tabindex="0" role="region" aria-labelledby="infra-table-caption" class="table-wrapper">
+        <table>
+          <caption id="infra-table-caption">Observed Infrastructure, Security &amp; Provenance Signals</caption>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Observed Technical Fact</th>
+              <th>Assessment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Stack &amp; TLS</th>
+              <td data-label="Observed Technical Fact">Next.js App Router + Turbopack on Vercel (<code>216.150.1.1</code>); Let's Encrypt cert (valid Dec 12, 2026 – Mar 12, 2027).</td>
+              <td data-label="Assessment">Modern, legitimate web stack.</td>
+            </tr>
+            <tr>
+              <th>Security Headers</th>
+              <td data-label="Observed Technical Fact">HSTS preload, <code>X-Frame-Options: DENY</code>, <code>nosniff</code>, strict CSP limited to <code>'self'</code> and <code>challenges.cloudflare.com</code>.</td>
+              <td data-label="Assessment">Strong client security hardening (only <code>'unsafe-inline'</code> caveat).</td>
+            </tr>
+            <tr>
+              <th>Trackers &amp; Tokens</th>
+              <td data-label="Observed Technical Fact">Zero analytics/ad pixels; privacy verification reads token from URL fragment (<code>#token</code>).</td>
+              <td data-label="Assessment">Good client privacy hygiene.</td>
+            </tr>
+            <tr>
+              <th>Domain &amp; DNS</th>
+              <td data-label="Observed Technical Fact">Registered <code>2026-12-11T16:46:49Z</code> at GoDaddy via Domains By Proxy, LLC; DNSSEC unsigned; no apex <code>MX</code> or <code>SPF</code>.</td>
+              <td data-label="Assessment">3-day-old anonymous domain; incomplete apex email DNS auth.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="governance" aria-labelledby="governance-heading">
+      <h2 id="governance-heading">Privacy Governance (RA 10173), Draft <code>/terms</code> &amp; Auditability</h2>
+      <div class="callout">
+        <strong>Contradiction Between Live Signing Form and Published <code>/terms</code></strong>
+        <code>GET /api/public/settings</code> reports <code>"status": "open"</code>, <code>"launchReady": true</code>, and collects full names, emails, regions, and political-opinion consent via <code>POST /api/signatures/start</code>. Yet <code>/terms</code> (HTTP 200, listed in <code>sitemap.xml</code>) still states:
+        <em>"The petition is currently closed and this draft does not authorize signature collection... Draft terms awaiting organizer and legal review."</em>
+      </div>
+      <ul>
+        <li><strong>Controller Provenance:</strong> Organizer is named only as <code>DPM</code>, privacy representative as <code>Spears Media</code>, with a generic Gmail address (<code>newsph2000@gmail.com</code>). <code>/about</code> returns <code>404</code>.</li>
+        <li><strong>Verification Limits:</strong> Email confirmation verifies inbox control only—not legal identity, uniqueness per person, or voter registration.</li>
+        <li><strong>Auditability:</strong> No cryptographic audit log or public methodology exists explaining the <code>~24.895M</code> manual baseline.</li>
+      </ul>
+    </section>
+
+    <section id="ethics" aria-labelledby="ethics-heading">
+      <h2 id="ethics-heading">Methodology &amp; Read-Only Ethics</h2>
+      <p>
+        Every finding was gathered passively using public HTTP <code>GET</code> requests, public static JavaScript bundles, and public DNS/RDAP/TLS queries.
+        Zero forms were submitted, zero private/admin routes were probed, and zero security mechanisms were bypassed. Full evidence artifacts and SHA-256 checksums are archived in
+        <a href="https://github.com/hubert17/convictsaranow-diagnostics/tree/main/evidence/2026-12-14"><code>evidence/2026-12-14/</code></a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Source repository: <a href="https://github.com/hubert17/convictsaranow-diagnostics">github.com/hubert17/convictsaranow-diagnostics</a> ·
+        Code licensed under MIT · Written report &amp; charts licensed under CC-BY-4.0.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
