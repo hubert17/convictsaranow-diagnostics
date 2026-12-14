@@ -143,7 +143,7 @@ Inspecting the actual client-side signing implementation (`evidence/impeachsarad
      clientTimestamp: new Date().toISOString()
    })
    ```
-   While Cloudflare Turnstile performs bot-challenge checks and the server still automatically receives the visitor's HTTP IP address and headers, **no client-side browser fingerprint hash/object is computed or transmitted**.
+   While Cloudflare Turnstile performs bot-challenge checks and the server still automatically receives the visitor's HTTP IP address and headers, **no client-side browser fingerprint hash/object is computed or transmitted**. Likewise, the `#website` honeypot and 3-second `formStartedAt` timer checked inside `passedBotHeuristics()` stay client-side and are not sent in the `POST /api/sign.php` payload (only `turnstileToken` is transmitted for server-side bot verification).
 4. **Client-side duplicate lock is browser-local:** `hasSigned()` / `markSigned()` relies on `localStorage` (`sara_impeachment_signature_signed_v1`) and a 365-day cookie (`sara_impeachment_signed`). Also, `#province` offers only 83 domestic options (`82` provinces + `Metro Manila`)—there is no Overseas/OFW selection. (We cannot inspect the private PHP backend `sign.php` to verify whether any server-side IP/email validation or deduplication runs there.)
 
 ---

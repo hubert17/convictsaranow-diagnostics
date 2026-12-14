@@ -37,7 +37,7 @@
       f1QuoteCodeGloss: "No email confirmation link, no voter ID, and no fingerprint field sent.",
       f1Summary: "See the proof: exact submission code inside the page",
       f1Proof1:
-        "In notifySignEndpoint(), the browser sends only {email, province, turnstileToken, clientTimestamp} to POST /api/sign.php — there is no client-side digital fingerprint payload, no full name, no voter ID, and no Overseas/OFW option.",
+        "In notifySignEndpoint(), the browser sends only {email, province, turnstileToken, clientTimestamp} to POST /api/sign.php — there is no client-side digital fingerprint payload, no full name, no voter ID, and no Overseas/OFW option. Likewise, the #website honeypot and 3-second formStartedAt timer in passedBotHeuristics() run only in browser JS and are not sent in the POST payload (only turnstileToken goes to the server).",
       f1Proof2:
         "Duplicate prevention in the browser is only a localStorage flag and a 365-day cookie (sara_impeachment_signed). (Note: the server still receives your IP/headers automatically, and we cannot inspect the private PHP server to see if it checks IPs or duplicate emails on the backend.)",
 
@@ -187,7 +187,7 @@
       f1QuoteCodeGloss: "Walang email confirmation link, walang voter ID, at walang fingerprint field.",
       f1Summary: "Tingnan ang proof: mismong submission code sa loob ng page",
       f1Proof1:
-        "Sa notifySignEndpoint(), {email, province, turnstileToken, clientTimestamp} lang ang ipinapadala ng browser sa POST /api/sign.php — walang client-side digital fingerprint payload, walang buong pangalan, walang voter ID, at walang Overseas/OFW option.",
+        "Sa notifySignEndpoint(), {email, province, turnstileToken, clientTimestamp} lang ang ipinapadala ng browser sa POST /api/sign.php — walang client-side digital fingerprint payload, walang buong pangalan, walang voter ID, at walang Overseas/OFW option. Gayundin, client-side lang ang #website honeypot at 3-second formStartedAt timer sa passedBotHeuristics() at hindi kasama sa POST payload (tanging turnstileToken lang ang ipinapadala sa server).",
       f1Proof2:
         "Browser-only lang ang duplicate lock sa frontend: localStorage flag at 365-day cookie (sara_impeachment_signed). (Note: nakikita pa rin ng server ang IP/headers mo automatic, at hindi natin masilip ang private PHP server kung may IP o duplicate email check sa backend.)",
 
