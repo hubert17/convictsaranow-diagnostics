@@ -3,7 +3,7 @@
 **Independent code, public API, security, and data-integrity inspection of `https://convictsaranow.com/`**
 
 - **Live Snapshot Captured:** `2026-12-14T12:25:20Z` (UTC) / `20:25 PHT`
-- **Web Reader (GitHub Pages):** [`https://hubert17.github.io/convictsaranow-diagnostics/`](https://hubert17.github.io/convictsaranow-diagnostics/)
+- **Public Explainer (GitHub Pages):** [`https://hubert17.github.io/convictsaranow-diagnostics/`](https://hubert17.github.io/convictsaranow-diagnostics/)
 - **Reproducible Verifier:** [`scripts/verify.py`](scripts/verify.py) (zero third-party dependencies, Python 3 stdlib, strictly read-only)
 - **Archived Evidence:** [`evidence/2026-12-14/`](evidence/2026-12-14/) (raw API responses, headers, DNS/RDAP, `/terms` snapshot, JS excerpts, SHA-256 checksums)
 
@@ -11,36 +11,47 @@
 
 ## Plain-Language Summary (For Everyday Readers)
 
-When you visit `https://convictsaranow.com/` in English, the main page displays a large live counter labeled **"Total Verified Signatures"** showing nearly **24.9 million** signatures (`24,902,994` at the time of capture).
+When you visit `https://convictsaranow.com/` in English, the main page displays a prominent counter labeled **"Total Verified Signatures"** showing nearly **24.9 million** (`24,902,994` at the time of capture).
 
-A direct check of the website's own public code and public database endpoints reveals four concrete technical facts:
+A direct check of the website's own public code and public database endpoints establishes four concrete facts:
 
-| What Visitors See on the Homepage | What the Website's Own Database API Actually Reports |
+| What Visitors See vs. What the Public API Reports | Dec 14, 2026 Snapshot (`12:25:20Z`) |
 |---|---:|
-| **"Total Verified Signatures"** (`/api/public/reported-signup-total`) | **`24,902,994`** |
-| **Confirmed Online Signatures in Database** (`/api/public/stats`) | **`7,941`** (`0.0319%`) |
-| **Implied Static / Organizer-Reported Baseline** | **`24,895,053`** (`99.9681%`) |
+| **Headline Counter on English Homepage** (`/api/public/reported-signup-total`) | **`24,902,994`** |
+| **API-Reported Email-Confirmed Online Registrations** (`/api/public/stats`) | **`7,941`** (`0.0319%`) |
+| **Unexplained Organizer-Reported Baseline** | **`24,895,053`** (`99.9681%`) |
 
-1. **99.97% of the 24.9M number is not from online petition signers.** The website's own live database endpoint (`/api/public/stats`) reports **7,941** confirmed online signups across Luzon (`5,358`), Visayas (`907`), Mindanao (`395`), and Overseas (`1,281`). The remaining **24,895,053** comes from a static baseline—including numbers hardcoded directly in the browser JavaScript code.
-2. **The website's own Tagalog code contradicts the English label.** In the exact same production JavaScript file, the English label reads `"Total Verified Signatures"`, whereas the Tagalog label reads `"Tala ng tagapag-organisa + mga nagpatala online"` (*"Organizer's tally + online registrants"*) and `"Manu-manong bilang na iniulat ng tagapag-organisa"` (*"Manual count reported by the organizer"*). English visitors are not told that 99.97% of the number is an unverified manual baseline.
-3. **The website software itself is real, not malware or a credential-stealing phishing page.** It is a cleanly built Next.js application hosted on Vercel with strict security headers, Cloudflare Turnstile bot protection, and no advertising trackers.
-4. **There is a legal/governance contradiction around collecting personal data.** The signing form is open and collecting names, email addresses, regions, and political-opinion consent (`"status": "open"`, `"launchReady": true`), even though the site's own `/terms` page still states: *"The petition is currently closed and this draft does not authorize signature collection."* The organizer is identified only as `"DPM"`, with a generic `@gmail.com` privacy contact (`newsph2000@gmail.com`) and an anonymous domain registered 3 days earlier (`2026-12-11`).
+1. **99.97% of the 24.9M figure is not from online registrations on the site.** At capture time, the website's own live statistics API (`/api/public/stats`) reported **7,941** email-confirmed online registrations across Luzon (`5,358`), Visayas (`907`), Mindanao (`395`), and Overseas (`1,281`). Even those `7,941` entries reflect inbox confirmation only—not independently verified identities or eligible voters. The remaining **24,895,053** comes from an unexplained, organizer-reported baseline (including hardcoded starting offsets embedded in the frontend JavaScript) for which no independently verifiable supporting records are provided.
+2. **The website's own Tagalog text contradicts the English label.** In the exact same production JavaScript file, the English label reads `"Total Verified Signatures"`, whereas the Tagalog label reads `"Tala ng tagapag-organisa + mga nagpatala online"` (*"Organizer's tally + online registrants"*) and `"Manu-manong bilang na iniulat ng tagapag-organisa"` (*"Manual count reported by the organizer"*). A petition can legitimately combine offline tallies with online registrations if methodology and categories are clearly disclosed, but English visitors are not told that 99.97% of the displayed figure is an unverified organizer-reported baseline.
+3. **No malware or credential-stealing behavior was observed during this read-only inspection** (though this is not a comprehensive security audit). The site runs a modern Next.js application on Vercel with HTTPS, strict Content-Security-Policy headers, Cloudflare Turnstile, and no visible advertising trackers.
+4. **Governance and privacy compliance questions exist around personal data collection.** The signing form is open (`"status": "open"`, `"launchReady": true`) and collects full names, email addresses, regions, and political-opinion consent, while the site's own `/terms` page still states: *"The petition is currently closed and this draft does not authorize signature collection."* Combined with an organizer identified only as `"DPM"`, a free Gmail privacy contact (`newsph2000@gmail.com`), and an anonymous domain registered 3 days earlier (`2026-12-11`), this raises legitimate questions under Philippine RA 10173 for the National Privacy Commission (NPC) to assess.
 
-![Composition of displayed signature total showing 99.9681% static baseline vs 0.0319% live confirmed online DB records](assets/counter-composition.svg)
+![Composition of displayed signature total showing 99.9681% unexplained organizer-reported baseline vs 0.0319% API-reported email-confirmed online registrations](assets/counter-composition.svg)
+
+---
+
+## What This Audit Proves vs. What It Does Not Claim
+
+| What Is Technically Proven (`evidence/2026-12-14/`) | What This Audit Does Not Claim |
+|---|---|
+| `99.9681%` (`24,895,053`) of the `24,902,994` headline counter is an unexplained baseline—including `24,893,556` in hardcoded regional offsets embedded directly in frontend JavaScript—without independently verifiable supporting records. | It does **not** prove how the organizer originally obtained or compiled the `~24.895M` baseline (offline tally, prior estimate, or invented figure) or prove fraudulent intent. |
+| Only `7,941` (`0.0319%`) entries were reported as email-confirmed online registrations by `/api/public/stats` at `2026-12-14T12:25:06Z` (and counts fluctuate slightly over time, so snapshot timestamps matter). | It does **not** claim those `7,941` API-reported entries represent `7,941` distinct human beings, legally verified identities, or registered Filipino voters—email confirmation verifies inbox control only. |
+| The English homepage presents `"Total Verified Signatures"` while the Tagalog dictionary in the same file explicitly describes `"Organizer's tally + online registrants"`, and `/terms` states signature collection is closed/unauthorized while the live form is open. | It does **not** make a legal ruling on whether RA 10173 has been violated—formal legal determinations belong to the National Privacy Commission (NPC). |
+| No malware or credential-stealing behavior was observed in the public client code and public GET endpoints inspected. | It is **not** a comprehensive penetration test or server-side security audit of the backend database or hosting environment. |
 
 ---
 
 ## Verify It Yourself in 5 Seconds
 
-Every claim in this report comes from public endpoints and static files that your browser downloads automatically when visiting `convictsaranow.com`. You can verify the live numbers yourself without submitting anything or using special tools.
+Every finding in this report comes from public endpoints and static files that any visitor's browser downloads automatically when visiting `convictsaranow.com`. Because live counts change continuously, note the UTC timestamp when running checks.
 
 ### Option A: Two `curl` commands (Mac / Linux / Git Bash)
 
 ```bash
-# 1. What the homepage counter displays:
+# 1. Headline counter displayed on the homepage:
 curl -s https://convictsaranow.com/api/public/reported-signup-total && echo ""
 
-# 2. What the confirmed online database actually holds:
+# 2. API-reported email-confirmed online registrations by region:
 curl -s https://convictsaranow.com/api/public/stats && echo ""
 ```
 
@@ -96,26 +107,26 @@ flowchart LR
 
   subgraph PublicAPI["Public Backend Endpoints (5s Poll)"]
     R["GET /api/public/reported-signup-total<br/>24,902,994"]
-    S["GET /api/public/stats<br/>LUZON: 5,358 | VISAYAS: 907<br/>MINDANAO: 395 | OVERSEAS: 1,281<br/>Live DB Sum = 7,941"]
+    S["GET /api/public/stats<br/>LUZON: 5,358 | VISAYAS: 907<br/>MINDANAO: 395 | OVERSEAS: 1,281<br/>API-Reported Online Sum = 7,941"]
   end
 
   R --> M --> H["Homepage (/) & /petition Headline<br/>24,902,994"]
   L --> H
-  S -->|"K(region, liveCount)"| Reg["/petition Regional Cards<br/>Sum = 24,901,497 (Gap: 1,497)"]
-  C -->|"offset + liveCount"| Reg
+  S -->|"K(region, apiConfirmed)"| Reg["/petition Regional Cards<br/>Sum = 24,901,497 (Gap: 1,497)"]
+  C -->|"offset + apiConfirmed"| Reg
 ```
 
 #### 1.2 Hardcoded Client-Side Regional Constants (`1qeud3r8ch41g.js`, Module `36236`)
 
-In `/_next/static/immutable/chunks/1qeud3r8ch41g.js` (SHA-256: `084a5f94cd47acb605a19f2cf3c5c2dd4e9ad2c9ed1726c76bff061854b2552b`), the regional counters on `/petition` are computed client-side using static constants baked directly into the JavaScript bundle:
+In `/_next/static/immutable/chunks/1qeud3r8ch41g.js` (SHA-256: `084a5f94cd47acb605a19f2cf3c5c2dd4e9ad2c9ed1726c76bff061854b2552b`), the regional counters on `/petition` are computed client-side using static constants embedded directly in the JavaScript bundle:
 
 ```js
 let b=new Intl.NumberFormat("en-PH").format,c={LUZON:{total:0xe1713b,confirmed:3790},VISAYAS:{total:6034585,confirmed:646},MINDANAO:{total:3442256,confirmed:269},OVERSEAS:{total:647809,confirmed:976}};a.s(["K",0,function(a,b){let d=c[a];return d.total+(b??d.confirmed)-d.confirmed},"L",0,b,"a",0,5e3],36236);
 ```
 
-Notice `0xe1713b` in hex equals `14,774,587` in decimal. For any region, the formula `d.total + (b ?? d.confirmed) - d.confirmed` simplifies to `(constant offset) + (live confirmed count)`:
+Notice `0xe1713b` in hex equals `14,774,587` in decimal. For any region, the formula `d.total + (b ?? d.confirmed) - d.confirmed` simplifies to `(constant offset) + (API-reported email-confirmed count)`:
 
-| Region | Hardcoded `total` | Hardcoded `confirmed` Snapshot | Constant Offset (`total - confirmed`) | Live `/api/public/stats` (`12:25:06Z`) | Rendered `/petition` Card Value |
+| Region | Hardcoded `total` | Hardcoded `confirmed` Snapshot | Constant Offset (`total - confirmed`) | API-Reported Online (`/api/public/stats`, `12:25:06Z`) | Rendered `/petition` Card Value |
 |---|---:|---:|---:|---:|---:|
 | **Luzon** | `14,774,587` (`0xe1713b`) | `3,790` | `14,770,797` | `5,358` | `14,776,155` |
 | **Visayas** | `6,034,585` | `646` | `6,033,939` | `907` | `6,034,846` |
@@ -123,17 +134,18 @@ Notice `0xe1713b` in hex equals `14,774,587` in decimal. For any region, the for
 | **Overseas** | `647,809` | `976` | `646,833` | `1,281` | `648,114` |
 | **Total** | **`24,899,237`** | **`5,681`** | **`24,893,556`** | **`7,941`** | **`24,901,497`** |
 
-![Regional breakdown comparing hardcoded client JS offsets against live confirmed online DB counts](assets/regional-breakdown.svg)
+![Regional breakdown comparing hardcoded client JS offsets against API-reported email-confirmed online registrations](assets/regional-breakdown.svg)
 
 #### 1.3 Unexplained Gap Between Headline Total and Regional Sum + Monotonic Clamping
 
 - At `2026-12-14T12:25:20Z`, `/api/public/reported-signup-total` returned **`24,902,994`**, while the sum of the 4 regional cards rendered right below it on `/petition` was **`24,901,497`** — leaving an unexplained **`1,497` discrepancy** between the two totals on the same page.
-- During an earlier 38-second observation window (`12:11:10Z` to `12:11:48Z`), the headline total incremented from `24,902,757` to `24,902,761` (`+4`) while `/api/public/stats` incremented from `7,810` to `7,815` (`+5`), and the gap stood at `1,390`–`1,391`. Over the subsequent ~14 minutes (`12:11Z` → `12:25Z`), the gap widened from `1,390` to `1,497`, showing that the server-side baseline behind `reported-signup-total` and the client-side hardcoded regional offsets are not derived from a single reconciled source.
-- Additionally, module `42968` wraps the polled value in `Math.max(a, c?.total ?? a)`, where `a` is the server-rendered `initialTotal`. Consequently, even if the backend figure dropped, the client UI cannot display a lower number during an active session.
+- During an earlier 38-second observation window (`12:11:10Z` to `12:11:48Z`), the headline total incremented from `24,902,757` to `24,902,761` (`+4`) while `/api/public/stats` incremented from `7,810` to `7,815` (`+5`), and the gap stood at `1,390`–`1,391`. Over the subsequent ~14 minutes (`12:11Z` → `12:25Z`), the gap widened from `1,390` to `1,497`, showing that the server-side baseline behind `reported-signup-total` and the client-side hardcoded regional offsets are not reconciled from a single source.
+- Furthermore, the site provides no independently verifiable provenance demonstrating that the `~24.895M` organizer-reported baseline corresponds to unique, eligible Filipino voters.
+- Additionally, module `42968` wraps the polled value in `Math.max(a, c?.total ?? a)`, where `a` is the server-rendered `initialTotal`. Consequently, even if the backend figure dropped, the client UI cannot display a lower number during an active browser session.
 
 #### 1.4 English vs. Tagalog Label Contradiction (`1qeud3r8ch41g.js`, Module `32091`)
 
-The exact same homepage counter component renders fundamentally different descriptions depending on the language toggle:
+The exact same homepage counter component renders materially different descriptions depending on the selected language:
 
 ```js
 let r = {
@@ -157,29 +169,29 @@ let r = {
 - **Tagalog `tally`** literally translates to: *"Manual count reported by the organizer."*
 - **Tagalog `combined`** literally translates to: *"Organizer's tally + online registrants."*
 - **DOM & API naming**: On `/petition` (`09ie_mxdqfrgj.js`, module `40486`), the container uses `id="reported-hand-count"` and displays `"TOTAL REPORTED SIGNUPS"`, while the API endpoint is `/api/public/reported-signup-total`.
-- Yet on the default English homepage (`/`), both `tally` and `combined` are surfaced as **`Total Verified Signatures`** alongside a green **`Live Count`** badge, with no inline disclosure explaining that `99.9681%` of the number is an unverified manual figure.
+- A petition can legitimately combine offline tallies with online registrations if methodology and categories are clearly disclosed. Here, however, the default English homepage (`/`), surfaces both `tally` and `combined` as **`Total Verified Signatures`** alongside a green **`Live Count`** badge, with no inline disclosure explaining that `99.9681%` is an organizer-reported baseline without publicly verifiable records.
 
 ---
 
-### Pillar 2: Infrastructure, Stack & Security Posture (What Works Well & What Doesn't)
+### Pillar 2: Infrastructure, Stack & Security Posture (Read-Only Observations)
 
-From a software engineering standpoint, the site is **not** a low-effort spoof or malware dropper. It is a custom-built Next.js App Router application with above-average browser security hardening alongside several domain/email provenance gaps.
+From a passive, read-only inspection of public responses and client code, no malware or credential-stealing behavior was observed. Note that this passive client-side inspection is **not** a comprehensive security audit or penetration test.
 
 | Component | Observed Evidence | Assessment |
 |---|---|---|
-| **Web Stack & Hosting** | Next.js App Router + Turbopack on Vercel (`216.150.1.1`, `sin1` → `iad1` edge/origin); Let's Encrypt TLS (`YE1`, valid `2026-12-12` to `2027-03-12`). | **Solid.** Modern production framework and TLS setup. |
-| **HTTP Security Headers** | `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, strict `Content-Security-Policy` (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`, `form-action 'self'`, third-party origins restricted to `https://challenges.cloudflare.com`). | **Strong.** Only standard Next.js caveat is `'unsafe-inline'` in `script-src` / `style-src` (no CSP nonces). |
-| **Client Privacy & Trackers** | Zero analytics/ad trackers (no GA, Meta Pixel, PostHog, or third-party scripts in CSP or chunks). Privacy verification token is read from `window.location.hash` (`#token`), avoiding HTTP `Referer` or server URL log leakage. | **Strong.** Clean client-side telemetry hygiene. |
-| **Bot Mitigation** | Cloudflare Turnstile explicit widget (`sitekey: 0x4AAAAAAGsNaWvgBKsWruUa`) on both `/petition/sign` and `/privacy/request`. | **Good** standard protection against automated form spam. |
-| **Domain Age & Provenance** | Registered **`2026-12-11T16:46:49Z`** at GoDaddy; registrant masked via **Domains By Proxy, LLC** (`ns53/54.domaincontrol.com`); **DNSSEC unsigned**. | **Low institutional provenance.** Domain is 3 days old at capture with full WHOIS privacy proxy. |
-| **Email DNS Authentication** | Apex `convictsaranow.com` has **no `MX` record** and **no `SPF` (`TXT`) record**; only a default GoDaddy `_dmarc` record (`v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;`). | **Incomplete.** Because the site relies on email confirmation, transactional mail must originate from a separate/subdomain sender; the apex domain lacks SPF protection against spoofing. |
-| **Subdomain & Route Hygiene** | `https://www.convictsaranow.com/` returns `307` temporary redirect instead of permanent `301`/`308` (though `http://` apex returns `308`). `/about` returns `404`. | **Minor.** |
+| **Web Stack & Hosting** | Next.js App Router + Turbopack on Vercel (`216.150.1.1`, `sin1` → `iad1` edge/origin); Let's Encrypt TLS (`YE1`, valid `2026-12-12` to `2027-03-12`). | Modern production framework and valid TLS setup. |
+| **HTTP Security Headers** | `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, strict `Content-Security-Policy` (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`, `form-action 'self'`, third-party origins restricted to `https://challenges.cloudflare.com`). | Strong client-side HTTP hardening (standard Next.js caveat: `'unsafe-inline'` in `script-src` / `style-src`). |
+| **Client Privacy & Trackers** | No visible third-party analytics or ad trackers in CSP or client chunks. Privacy verification token is read from `window.location.hash` (`#token`), avoiding HTTP `Referer` or server URL log leakage. | Clean client-side telemetry hygiene in the inspected bundles. |
+| **Bot Mitigation** | Cloudflare Turnstile explicit widget (`sitekey: 0x4AAAAAAGsNaWvgBKsWruUa`) on both `/petition/sign` and `/privacy/request`. | Standard protection against automated form spam. |
+| **Domain Age & Provenance** | Registered **`2026-12-11T16:46:49Z`** at GoDaddy; registrant masked via **Domains By Proxy, LLC** (`ns53/54.domaincontrol.com`); **DNSSEC unsigned**. | Low institutional provenance: 3-day-old domain at capture with WHOIS privacy proxy. |
+| **Email DNS Authentication** | Apex `convictsaranow.com` has **no `MX` record** and **no `SPF` (`TXT`) record**; only a default GoDaddy `_dmarc` record (`v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;`). | Incomplete apex email DNS authentication; transactional mail must originate from a separate/subdomain sender. |
+| **Subdomain & Route Hygiene** | `https://www.convictsaranow.com/` returns `307` temporary redirect instead of `301`/`308` (though `http://` apex returns `308`). `/about` returns `404`. | Minor routing inconsistency. |
 
 ---
 
 ### Pillar 3: Privacy Governance (PH RA 10173) & Draft `/terms` Contradiction
 
-The site collects Sensitive Personal Information under the Philippine **Data Privacy Act of 2012 (RA 10173)**—specifically full names, email addresses, geographic region/province, and an attestation expressing a political opinion—yet exhibits a direct contradiction between its live API state and its published `/terms` page:
+Under the Philippine **Data Privacy Act of 2012 (RA 10173)**, political opinions and affiliations are classified as **Sensitive Personal Information** (Section 13 generally restricts processing unless specific legal conditions, such as informed prior consent, are satisfied). While formal legal determinations belong to the **National Privacy Commission (NPC)**, three observed facts raise legitimate compliance questions regarding lawful processing, transparency, informed consent, and accountability:
 
 1. **Live Collection Enabled (`/api/public/settings`):**
    ```json
@@ -211,9 +223,9 @@ The site collects Sensitive Personal Information under the Philippine **Data Pri
 
 Inspecting `25c8mg0dgnhaj.js` (modules `66807`, `89972`) and `2l30_gk3ujz_y.js` (module `251`) shows how participation is measured and verified:
 
-- **Email Inbox Verification Only:** `POST /api/signatures/start` accepts `{ fullName, email, region, provinceCode, regionMethod, language, consent, consentVersion, eligibilityAttested, turnstileToken }` and dispatches an email confirmation link (`/signature/confirm`). As `/terms` and the site's own FAQ explicitly state: *"Email confirmation verifies control of an email inbox. It does not verify legal identity or voter registration."* One person controlling multiple email addresses (or `+` aliases if un-normalized server-side) can confirm multiple entries.
+- **Email Inbox Verification Only (Not Identity or Voter Verification):** `POST /api/signatures/start` accepts `{ fullName, email, region, provinceCode, regionMethod, language, consent, consentVersion, eligibilityAttested, turnstileToken }` and dispatches an email confirmation link (`/signature/confirm`). As `/terms` and the site's own FAQ acknowledge: *"Email confirmation verifies control of an email inbox. It does not verify legal identity or voter registration."* Accordingly, the `7,941` API-reported entries represent email-confirmed registrations—not proven distinct individuals or eligible Filipino voters.
 - **Pre-Form Click Beacon:** Clicking `"YES, CONVICT"` anywhere in the header or homepage triggers `fetch("/api/public/petition-click", { method: "POST", keepalive: true })` **before** the visitor opens `/petition/sign` or submits an email.
-- **No Public Auditability:** There is no public cryptographic commitment/hash log, no open methodology explaining the origin or deduplication of the `~24.895M` organizer-reported baseline, and no third-party audit report.
+- **No Public Auditability:** There is no public cryptographic commitment/hash log, no open methodology explaining the origin, eligibility, or deduplication of the `~24.895M` organizer-reported baseline, and no independent audit report.
 
 ---
 
@@ -228,20 +240,20 @@ All findings in this repository were obtained using **100% passive, read-only in
 
 **What was NOT done:**
 - Zero forms were submitted (`/api/signatures/start`, `/api/privacy/request`, `/api/privacy/verify`).
-- Zero synthetic or test signatures were generated.
+- Zero synthetic or test registrations were generated.
 - Zero private or administrative routes (`/admin`, `/api/*` beyond public GET endpoints) were probed or brute-forced.
 - Zero security controls, rate limits, or Turnstile checks were bypassed.
 
-Full third-party minified JavaScript files are **not** redistributed in this repository; only minimal verbatim excerpts and SHA-256 hashes are archived for reproducibility.
+Full third-party minified JavaScript files are **not** redistributed in this repository; only minimal verbatim excerpts and SHA-256 hashes are archived for independent verification.
 
 ---
 
 ## Repository Contents & Evidence Archive Index
 
 - [`scripts/verify.py`](scripts/verify.py) — Zero-dependency Python 3 read-only verification tool (`--json`, `--save <dir>`).
-- [`assets/counter-composition.svg`](assets/counter-composition.svg) — Proportional breakdown chart (`24.895M` baseline vs. `7,941` online DB records).
+- [`assets/counter-composition.svg`](assets/counter-composition.svg) — Proportional breakdown chart (`24.895M` organizer-reported baseline vs. `7,941` API-reported email-confirmed online registrations).
 - [`assets/regional-breakdown.svg`](assets/regional-breakdown.svg) — Regional card comparison chart (hardcoded offsets vs. `/api/public/stats`).
-- [`docs/`](docs/) — Self-contained GitHub Pages web reader (`index.html`, `styles.css`, `og-card.png`, `assets/`).
+- [`docs/`](docs/) — Self-contained GitHub Pages web explainer (`index.html`, `styles.css`, `app.js`, `og-card.png`, `assets/`).
 - [`evidence/2026-12-14/`](evidence/2026-12-14/):
   - [`verification-output.json`](evidence/2026-12-14/verification-output.json) — Complete structured verification output from `verify.py`.
   - [`api-stats.json`](evidence/2026-12-14/api-stats.json) — Raw response from `GET /api/public/stats`.

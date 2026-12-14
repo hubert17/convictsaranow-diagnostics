@@ -752,6 +752,43 @@ details.proof-drawer code {
   word-break: break-word;
 }
 
+/* Scope comparison cards (What This Proves vs. Doesn't Claim) */
+.scope-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.95rem;
+}
+
+.scope-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.95rem;
+  padding: 1.1rem 1.2rem;
+}
+
+.scope-card.proves {
+  border-inline-start: 4px solid var(--ok-strong);
+}
+
+.scope-card.bounds {
+  border-inline-start: 4px solid var(--warn-text);
+}
+
+.scope-card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+}
+
+.scope-card ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  font-size: 0.94rem;
+}
+
+.scope-card li + li {
+  margin-block-start: 0.5rem;
+}
+
 /* Share bar */
 .share-box {
   background: var(--surface);
