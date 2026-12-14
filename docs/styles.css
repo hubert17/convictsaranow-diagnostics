@@ -71,7 +71,12 @@
   --banner-text: var(--banner-text-light);
   --hover: var(--hover-light);
 
-  @media (prefers-color-scheme: dark) {
+  color-scheme: light dark;
+  accent-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
     --bg: var(--bg-dark);
     --surface: var(--surface-dark);
     --surface-muted: var(--surface-muted-dark);
@@ -95,8 +100,10 @@
     --banner-text: var(--banner-text-dark);
     --hover: var(--hover-dark);
   }
+}
 
-  @supports (color: light-dark(white, black)) {
+@supports (color: light-dark(white, black)) {
+  :root {
     --bg: light-dark(var(--bg-light), var(--bg-dark));
     --surface: light-dark(var(--surface-light), var(--surface-dark));
     --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
@@ -120,9 +127,6 @@
     --banner-text: light-dark(var(--banner-text-light), var(--banner-text-dark));
     --hover: light-dark(var(--hover-light), var(--hover-dark));
   }
-
-  color-scheme: light dark;
-  accent-color: var(--accent);
 }
 
 *,
