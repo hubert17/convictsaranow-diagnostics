@@ -170,11 +170,15 @@
     "settings": {
       "test_mode": false,
       "public_map": true,
-      "test_email": "tayocommune@gmail.com",
-      "test_mobile": "09673116305",
+      "test_email": "[REDACTED]",
+      "test_mobile": "[REDACTED]",
       "rotate_photos": true,
       "split_enabled": false
     },
+    "exposedTestMetadataKeys": [
+      "test_email",
+      "test_mobile"
+    ],
     "pubmatUrl": "https://example.org/pubmat/en",
     "emailLimit": 2000,
     "targetCount": 24,

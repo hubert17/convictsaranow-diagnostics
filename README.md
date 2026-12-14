@@ -255,15 +255,15 @@ All three sites were inspected on December 14, 2026 using strictly read-only met
 
 | Technical Dimension | `convictsaranow.com` (`12:25Z`) | `impeachsaraduterte.com` (`14:18Z`) | `tapangatmalasakit.org` (`14:52Z`) |
 |---|---|---|---|
-| **Domain Age & Registrar** | `2026-12-11` (3 days) · GoDaddy / Proxy | `2026-05-10` (~7 mos) · GoDaddy / Proxy | `2026-12-10` (4 days) · Cloudflare / Redacted |
+| **Domain Age & Registrar** | `2026-12-11` (3 days) · `.com` GoDaddy / Proxy | `2026-05-10` (~7 mos) · `.com` GoDaddy / Proxy | `2026-12-10` (4 days) · `.org` (open TLD, Cloudflare / Redacted) |
 | **Hosting & Stack** | Next.js App Router on Vercel | PHP `8.3.37` / LiteSpeed + Cloudflare Gate | Cloudflare SPA/Worker + Supabase |
-| **Displayed Headline Total** | `24,902,994` (`"Total Verified Signatures"`) | `18,063,530` (`"Total Verified Signatures"`, `36.13×` goal) | `311,389` (`"petitions sent"` = `mailto:` opens) |
+| **Displayed Headline Total** | `24,902,994` (`"Total Verified Signatures"`) | `18,063,530` (`"Total Verified Signatures"`, `36.13×` goal) | `311,389` (**petition email drafts prepared**; `mailto:` opens) |
 | **Hardcoded Client Offsets** | **Yes** (`24,893,556` in JS; `1,497` gap) | **No** (`82` prov. + NCR in API sum to total) | **No** (live Supabase RPCs; `#s-how` disclosed) |
-| **Counter Auditability** | `7,941` online confirmations (`0.0319%`); `99.97%` baseline | Opaque API aggregates (equals `60.15%` of Cavite voters) | Discloses `"We cannot see the Send button"`; `record_actions` lacks Turnstile |
+| **Counter Auditability** | `7,941` online confirmations (`0.0319%`); `99.97%` baseline | Opaque API aggregates (equals `60.15%` of Cavite voters) | Discloses `"We cannot see the Send button"`; telemetry RPCs lack visible Turnstile |
 | **Email Confirmation / Delivery** | Inbox link (`/signature/confirm`) | **None** (`0` inbox/ID checks; instant count) | Sent from user's own `mailto:` app (`4/24` senators `email: null`) |
-| **Privacy / Terms Governance** | Has `/terms`, but says `"closed draft"`; `"DPM"` / Gmail | **None**; dismiss-only `"I Agree"`; Gmail contact | Zero-PII default (`optin: false`), `#s-privacy` + `#leaveForm`; `/privacy` `404`, no DPO/email |
-| **Security & DNS Hardening** | CSP + HSTS; unsigned DNSSEC; no MX/SPF | **Missing** CSP & HSTS in observed responses; DMARC `p=none`; unsigned DNSSEC | **DNSSEC signed**, DMARC `p=reject`, hash-pinned CSP; **plaintext `http://` returns `200`** |
-| **Principal Technical Concern** | Misleading EN label on `99.97%` hardcoded/organizer baseline | Unsubstantiated `"verified"` claim with zero client inbox/ID checks | Unverifiable `mailto:` send/delivery + plaintext `http://` `200` + missing DPO/email |
+| **Privacy / Terms Governance** | Has `/terms`, but says `"closed draft"`; `"DPM"` / Gmail | **None**; dismiss-only `"I Agree"`; Gmail contact | No direct name/email by default (pseudonymous telemetry); `#s-privacy` + `#leaveForm`; no identifiable PIC / DPO contact |
+| **Security & DNS Hardening** | CSP + HSTS; unsigned DNSSEC; no MX/SPF | **Missing** CSP & HSTS in observed responses; DMARC `p=none`; unsigned DNSSEC | **DNSSEC signed**, DMARC `p=reject`, hash-pinned CSP; **non-browser `http://` returned `200`** |
+| **Principal Technical Concern** | Misleading EN label on `99.97%` hardcoded/organizer baseline | Unsubstantiated `"verified"` claim with zero client inbox/ID checks | Unverifiable `mailto:` send/delivery + non-browser `http://` `200` + missing PIC/DPO contact |
 
 ---
 

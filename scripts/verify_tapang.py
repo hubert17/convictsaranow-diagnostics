@@ -249,18 +249,25 @@ def summarize_place_totals(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def summarize_campaign(camp: dict[str, Any]) -> dict[str, Any]:
-    """Summarize get_live_campaign metadata without dumping full prose."""
+    """Summarize get_live_campaign metadata without dumping full prose or contact PII."""
     targets = camp.get("targets") or []
     with_email = sum(1 for t in targets if t.get("email"))
     without_email = [t.get("name") for t in targets if not t.get("email")]
     content = camp.get("content") or {}
-    settings = camp.get("settings") or {}
+    raw_settings = camp.get("settings") or {}
+    settings = dict(raw_settings)
+    exposed_test_keys: list[str] = []
+    for key in ("test_email", "test_mobile"):
+        if settings.get(key):
+            exposed_test_keys.append(key)
+            settings[key] = "[REDACTED]"
     return {
         "slug": camp.get("slug"),
         "version": camp.get("version"),
         "publishedAt": camp.get("published_at"),
         "approvedLangs": camp.get("approved_langs"),
         "settings": settings,
+        "exposedTestMetadataKeys": exposed_test_keys,
         "pubmatUrl": content.get("pubmatUrl"),
         "emailLimit": content.get("emailLimit"),
         "targetCount": len(targets),
@@ -412,8 +419,12 @@ def print_human_report(report: dict[str, Any]) -> None:
     print(f"  /privacy, /terms, /about HTTP     : {report['endpoints']['/privacy']['status']} / {report['endpoints']['/terms']['status']} / {report['endpoints']['/about']['status']}")
     print(f"  Direct un-Turnstiled record_actions: {code['hasDirectSupabaseRecordActions']}")
     print(f"  Targets w/ email vs null          : {camp.get('targetsWithEmail')} / {camp.get('targetCount')} (null: {', '.join(camp.get('targetsWithoutEmail') or [])})")
-    if camp.get("settings"):
-        print(f"  Publicly exposed settings keys    : test_email={camp['settings'].get('test_email')}, test_mobile={camp['settings'].get('test_mobile')}")
+    if camp.get("exposedTestMetadataKeys"):
+        print(
+            "  Exposed test metadata keys        : "
+            + ", ".join(camp["exposedTestMetadataKeys"])
+            + " (values redacted)"
+        )
 
     ep = report["endpoints"]
     print("\n[4] Transport & Security Posture")

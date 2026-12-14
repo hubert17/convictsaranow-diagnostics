@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" role="img" aria-labelledby="title desc">
   <title id="title">Public Metrics Breakdown on tapangatmalasakit.org (2026-12-14)</title>
-  <desc>Snapshot of /api/rpc/public_totals and public_place_totals_v2 at 2026-12-14T14:52:29Z showing 311,389 petitions prepared (mailto opens), 596,715 phones tapping Yes, and 1,242,532 engagements, plus 240,355 Philippines vs 77,304 Overseas placed counts (60.98% locally GPS-pinned).</desc>
+  <desc>Snapshot of /api/rpc/public_totals and public_place_totals_v2 at 2026-12-14T14:52:29Z showing 311,389 petition email drafts prepared (mailto opens), 596,715 participation acknowledgments, and 1,242,532 engagements, plus 240,355 Philippines vs 77,304 Overseas placed counts (60.98% locally GPS-pinned).</desc>
   <rect x="0" y="0" width="880" height="410" rx="14" fill="#ffffff" stroke="#d8dee6" stroke-width="1.5"/>
 
   <text x="36" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">
@@ -12,19 +12,19 @@
 
   <!-- 3 metric cards -->
   <rect x="36" y="90" width="256" height="92" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
-  <text x="54" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">PETITIONS PREPARED (MAILTO:)</text>
+  <text x="54" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">PETITION EMAIL DRAFTS PREPARED</text>
   <text x="54" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="27" font-weight="800" fill="#047857">311,389</text>
-  <text x="54" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#065f46">Labeled "sent" · Send button not tracked</text>
+  <text x="54" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#065f46">mailto: opens · Send button not tracked</text>
 
   <rect x="312" y="90" width="256" height="92" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="330" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">"OF THE 32 MILLION" (CONFIRMED)</text>
+  <text x="330" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">PARTICIPATION ACKNOWLEDGMENTS</text>
   <text x="330" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="27" font-weight="800" fill="#1d4ed8">596,715</text>
-  <text x="330" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#1e40af">Phones tapping "Yes, I am" (Dec 11–14)</text>
+  <text x="330" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#1e40af">Taps on "Yes, I am" · not verified voters</text>
 
   <rect x="588" y="90" width="256" height="92" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
   <text x="606" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">DAILY ENGAGEMENTS</text>
   <text x="606" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="27" font-weight="800" fill="#b45309">1,242,532</text>
-  <text x="606" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#92400e">Direct Supabase RPC (no Turnstile token)</text>
+  <text x="606" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#92400e">Direct Supabase RPC · no client Turnstile</text>
 
   <!-- Place breakdown bar -->
   <text x="36" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">
@@ -45,10 +45,10 @@
     Key Technical Caveats Observed in Code &amp; Headers:
   </text>
   <text x="54" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#475569">
-    1. "How we count" admits "We cannot see the Send button" (4 of 24 Senators have email: null) · 2. Plaintext http:// returns 200 OK · 3. No DPO/email on #s-privacy
+    1. "How we count" admits "We cannot see the Send button" (4/24 Senators email: null) · 2. Non-browser http:// returns 200 · 3. No PIC/DPO contact on #s-privacy
   </text>
 
   <text x="36" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b">
-    Read-only snapshot: tapangatmalasakit.org · DNSSEC signedDelegation · DMARC p=reject · SHA-256 hash-pinned CSP · Opt-in Bcc defaults to false.
+    Read-only snapshot: tapangatmalasakit.org (.org open TLD, redacted) · DNSSEC + DMARC p=reject · Opt-in Bcc defaults to false.
   </text>
 </svg>
