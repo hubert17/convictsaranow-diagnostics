@@ -421,4 +421,37 @@
   const initialParams = new URLSearchParams(window.location.search);
   const initialLang = initialParams.get("lang") === "taglish" ? "taglish" : "en";
   applyLanguage(initialLang, false);
+
+  const siteTabs = document.querySelector(".site-tabs");
+  const activeTab = siteTabs ? siteTabs.querySelector('[aria-current="page"]') : null;
+  if (siteTabs && activeTab && siteTabs.scrollWidth > siteTabs.clientWidth) {
+    try {
+      activeTab.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
+    } catch {
+      activeTab.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+  }
+
+  const topbar = document.querySelector(".topbar");
+  if (topbar) {
+    let lastY = Math.max(0, window.scrollY);
+    window.addEventListener(
+      "scroll",
+      () => {
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const y = Math.max(0, Math.min(window.scrollY, maxScroll));
+        const delta = y - lastY;
+        if (Math.abs(delta) < 6) return;
+        if (y <= topbar.offsetHeight) {
+          topbar.classList.remove("is-hidden");
+        } else if (delta > 0) {
+          topbar.classList.add("is-hidden");
+        } else {
+          topbar.classList.remove("is-hidden");
+        }
+        lastY = y;
+      },
+      { passive: true }
+    );
+  }
 })();
