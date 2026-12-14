@@ -153,7 +153,7 @@
       brandTag: "Public Fact Check",
       pillBadge: "Fact Check · Kuha noong Dec 14, 2026",
       heroTitle:
-        "311,389 petition email drafts prepared sa sariling email app ng users — walang hardcoded offsets, pero may mahahalagang caveats.",
+        "311,389 petition email drafts na inihanda para sa mismong email app ng users — walang hardcoded offsets, pero may mahahalagang caveats.",
       heroSub:
         "Chineck namin ang public page code, live database counters, at domain records ng tapangatmalasakit.org nang hindi nagpadala ng kahit anong petisyon. Ito ang patas na paliwanag kung ano ang maganda at ano ang kulang.",
       cardRealLabel: "Petition Email Drafts Prepared",
